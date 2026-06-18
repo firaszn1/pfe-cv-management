@@ -1,0 +1,83 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces ST2i company logo}}{4}{figure.caption.9}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Current manual recruitment workflow}}{7}{figure.caption.11}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces The SCRUM process as applied in this project}}{10}{figure.caption.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Figure 2.1 : Global use case diagram}}{15}{figure.caption.14}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Scrum team (Product Owner, SCRUM Master, and two developers).}}{16}{figure.caption.15}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Figure 2.2 : Project Gantt chart (chronogram)}}{20}{figure.caption.17}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Logo of Spring Tool Suite}}{21}{figure.caption.19}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Logo of Visual Studio Code}}{21}{figure.caption.20}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Logo of GitHub}}{21}{figure.caption.21}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Logo of Docker Desktop}}{22}{figure.caption.22}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Logo of PostgreSQL}}{22}{figure.caption.23}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Logo of MongoDB Compass}}{22}{figure.caption.24}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Logo of Keycloak}}{23}{figure.caption.25}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Logo of Postman}}{23}{figure.caption.26}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Logo of Overleaf}}{23}{figure.caption.27}%
+\contentsline {figure}{\numberline {2.13}{\ignorespaces Logo of StarUML}}{24}{figure.caption.28}%
+\contentsline {figure}{\numberline {2.14}{\ignorespaces Figure 2.3 : System Architecture Diagram}}{26}{figure.caption.30}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Figure 3.1 : Sprint 1 use case diagram}}{30}{figure.caption.32}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Figure 3.2 : OAuth2 PKCE authentication sequence diagram}}{30}{figure.caption.34}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Figure 3.3 : Class diagram --- authentication layer}}{31}{figure.caption.35}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Keycloak login page}}{32}{figure.caption.36}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Admin user management interface}}{33}{figure.caption.37}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Test 1 — POST /api/auth/register-request with valid data → 200 OK}}{34}{figure.caption.38}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Test 2 --- POST /api/auth/register-request with duplicate email → 400 Bad Request}}{35}{figure.caption.39}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Test 3 --- GET /api/hr/candidates without JWT → 401 Unauthorized}}{36}{figure.caption.40}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Test 4 --- GET /api/hr/candidates with valid HR JWT → 200 OK}}{37}{figure.caption.41}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Test 5 --- GET /api/admin/users with HR JWT → 403 Forbidden}}{38}{figure.caption.42}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Test 6 --- PUT /api/admin/users/\{id\}/approve with admin JWT → 200 OK}}{39}{figure.caption.43}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Test 7 --- DELETE /api/admin/users/\{id\} with admin JWT → 204 No Content}}{40}{figure.caption.44}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Figure 3.6 : Sprint 2 use case diagram}}{43}{figure.caption.46}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Figure 3.7 : CV upload and processing pipeline}}{44}{figure.caption.48}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Figure 3.8 : Class diagram --- Candidate entity}}{47}{figure.caption.50}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces CV upload page}}{49}{figure.caption.52}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Parsed candidate profile view 1/2}}{50}{figure.caption.53}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Parsed candidate profile view 2/2}}{51}{figure.caption.54}%
+\contentsline {figure}{\numberline {3.19}{\ignorespaces Candidate list with column filters 1/2}}{52}{figure.caption.55}%
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Candidate list with column filters 2/2}}{53}{figure.caption.56}%
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Test 1 --- POST /api/hr/candidates/upload with valid PDF ($<$10 MB) → 200 OK}}{54}{figure.caption.57}%
+\contentsline {figure}{\numberline {3.22}{\ignorespaces Test 2 --- POST /api/hr/candidates/upload with file $>$10 MB → 400 Bad Request}}{55}{figure.caption.58}%
+\contentsline {figure}{\numberline {3.23}{\ignorespaces Test 3 --- POST /api/hr/candidates/upload with unsupported format (.txt) → 400 Bad Request}}{56}{figure.caption.59}%
+\contentsline {figure}{\numberline {3.24}{\ignorespaces Test 4 --- POST /api/hr/candidates/upload with duplicate email CV → 409 Conflict}}{57}{figure.caption.60}%
+\contentsline {figure}{\numberline {3.25}{\ignorespaces Test 5 --- GET /api/hr/candidates with HR JWT → 200 OK (paginated list)}}{58}{figure.caption.61}%
+\contentsline {figure}{\numberline {3.26}{\ignorespaces Test 6 --- GET /api/hr/candidates/\{id\} → 200 OK (candidate profile)}}{59}{figure.caption.62}%
+\contentsline {figure}{\numberline {3.27}{\ignorespaces Test 7 --- PUT /api/hr/candidates/\{id\}/status → 200 OK}}{60}{figure.caption.63}%
+\contentsline {figure}{\numberline {3.28}{\ignorespaces Test 8 --- PUT /api/hr/candidates/\{id\}/shortlist → 200 OK}}{61}{figure.caption.64}%
+\contentsline {figure}{\numberline {3.29}{\ignorespaces Test 9 --- GET /api/hr/candidates/\{id\}/cv/view → 200 OK (PDF stream)}}{62}{figure.caption.65}%
+\contentsline {figure}{\numberline {3.30}{\ignorespaces Test 10 --- GET /api/hr/dashboard/stats → 200 OK (recruitment statistics)}}{63}{figure.caption.66}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Figure 4.1 : Sprint 3 use case diagram}}{67}{figure.caption.68}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Figure 4.2 : AI quick search sequence diagram}}{68}{figure.caption.69}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Figure 4.3 : Class diagram --- AI services}}{68}{figure.caption.70}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces AI quick search results with score breakdown "Junior frontend developer}}{69}{figure.caption.71}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Figure 4.5 : Job description matching interface}}{70}{figure.caption.72}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Figure 4.6 : Candidate comparison interface}}{70}{figure.caption.73}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Test 1 --- POST /api/hr/candidates/smart-search: ``junior frontend developer'' → 200 OK (ranked list)}}{71}{figure.caption.74}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Test 2 --- POST /api/hr/candidates/smart-search: unknown technology → 200 OK (empty list)}}{72}{figure.caption.75}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Test 3 --- POST /api/hr/candidates/job-match with valid job description → 200 OK (ranked list)}}{73}{figure.caption.76}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Test 4 --- POST /api/hr/candidates/job-match with empty body → 200 OK}}{74}{figure.caption.77}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Test 5 --- POST /api/hr/candidates/compare with 2 valid IDs → 200 OK (comparison result)}}{75}{figure.caption.78}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Test 6 --- POST /api/hr/candidates/compare with unknown candidate ID → 404 Not Found}}{76}{figure.caption.79}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Test 7 --- POST /api/admin/embeddings/regenerate (admin JWT) → 200 OK}}{77}{figure.caption.80}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces Figure 4.7 : Sprint 4 use case diagram}}{80}{figure.caption.82}%
+\contentsline {figure}{\numberline {4.15}{\ignorespaces Figure 4.8 : HR chat assistant sequence diagram}}{83}{figure.caption.86}%
+\contentsline {figure}{\numberline {4.16}{\ignorespaces Figure 4.9 : Class diagram --- Sprint 4 services}}{83}{figure.caption.87}%
+\contentsline {figure}{\numberline {4.17}{\ignorespaces Figure 4.10 : Smart HR assistant conversational interface}}{84}{figure.caption.88}%
+\contentsline {figure}{\numberline {4.18}{\ignorespaces Figure 4.11 : Audit log administration page}}{84}{figure.caption.89}%
+\contentsline {figure}{\numberline {4.19}{\ignorespaces Figure 4.12 : System diagnostics and maintenance interface}}{85}{figure.caption.90}%
+\contentsline {figure}{\numberline {4.20}{\ignorespaces Test 1 --- POST /api/chat: ``find senior Java developers'' → 200 OK (results + action buttons)}}{85}{figure.caption.91}%
+\contentsline {figure}{\numberline {4.21}{\ignorespaces Test 2 --- POST /api/chat: ``compare candidate A vs B'' → 200 OK (comparison result)}}{86}{figure.caption.92}%
+\contentsline {figure}{\numberline {4.22}{\ignorespaces Test 3 --- POST /api/chat: unrecognized query → 200 OK (fallback message)}}{87}{figure.caption.93}%
+\contentsline {figure}{\numberline {4.23}{\ignorespaces Test 4 --- POST /api/hr/candidates/\{id\}/interview-kit with valid ID → 200 OK (interview kit)}}{88}{figure.caption.94}%
+\contentsline {figure}{\numberline {4.24}{\ignorespaces Test 5 --- POST /api/hr/candidates/\{id\}/interview-kit with unknown ID → 404 Not Found}}{89}{figure.caption.95}%
+\contentsline {figure}{\numberline {4.25}{\ignorespaces Test 6 --- GET /api/admin/audit-logs (no filter, admin JWT) → 200 OK (paginated log)}}{90}{figure.caption.96}%
+\contentsline {figure}{\numberline {4.26}{\ignorespaces Test 7 --- GET /api/admin/audit-logs?action=CV\_UPLOADED → 200 OK (filtered results)}}{91}{figure.caption.97}%
+\contentsline {figure}{\numberline {4.27}{\ignorespaces Test 8 --- GET /api/admin/audit-logs?dateFrom=2026-05-01\&dateTo=2026-05-31 → 200 OK (date-filtered results)}}{91}{figure.caption.98}%
+\contentsline {figure}{\numberline {4.28}{\ignorespaces Test 9 --- GET /api/admin/audit-logs/export?format=csv → 200 OK (CSV file download)}}{92}{figure.caption.99}%
+\contentsline {figure}{\numberline {4.29}{\ignorespaces Test 10 --- GET /api/admin/diagnostics (admin JWT) → 200 OK (system statistics)}}{92}{figure.caption.100}%
+\contentsline {figure}{\numberline {4.30}{\ignorespaces Test 11 --- POST /api/admin/maintenance/verify-alfresco (admin JWT) → 200 OK}}{93}{figure.caption.101}%
+\contentsline {figure}{\numberline {4.31}{\ignorespaces Test 12 --- GET /api/hr/candidates/\{id\}/export (HR JWT) → 200 OK (PDF file)}}{94}{figure.caption.102}%

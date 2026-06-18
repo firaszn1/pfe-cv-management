@@ -1,0 +1,167 @@
+Ci-dessous la structure du corps d’un rapport PFE réalisé dans le domaine développement
+web et/ou mobile. En fonction de la méthodologie adoptée, la structure du rapport sera
+modifiée.
+Partie 1.1 : Méthodologie autre que SCRUM
+Si le projet est mené selon une méthodologie classique (autre que SCRUM), le plan du
+rapport doit être structuré en 04 chapitres comme indiqué ci-dessous :
+Chapitre 01 : Présentation Générale
+Ce chapitre doit permettre la présentation de l’organisme d’accueil et de la problématique
+traitée.
+La présentation des détails de fonctionnement de l’organisme d’accueil reste sans
+importance à moins que ce fonctionnement impacte directement le travail de
+développement réalisé. De même, l’étudiant doit éviter les expressions d’éloges et/ou
+d’exagération qui ne tiennent pas compte des normes scientifiques exactes lors de la
+présentation de l’entreprise d’accueil.
+La deuxième partie du chapitre doit être réservé à la présentation de la problématique, du
+projet et de l’état de l’art.
+→ Présenter la problématique passe par l’étude de l’existant et la détection de la
+défaillance et/ou du besoin
+→ Présenter le projet c’est présenter d’une manière claire et concise la solution
+proposée à la défaillance détectée ou le travail à faire pour satisfaire le besoin
+ressenti.
+→ L’état de l’art permet de mettre en évidence l’apport du travail réalisé par rapport à
+ce qui existe déjà sur le marché. Il est particulièrement important de dresser un état
+détaillé des solutions et approches existantes lorsqu’on traite un sujet BI ou data
+science. Dans ce cas, il est attendu de l’étudiant de présenter les modèles
+actuellement proposés et testés et de discuter leurs fiabilités/précisions et
+éventuellement leurs défaillances par rapport à la problématique traitée.
+
+6
+
+Ainsi, le plan proposé pour ce chapitre serait :
+Chapitre 1 : Présentation générale
+1.1 Présentation de l’organisme d’accueil
+1.2 Problématique
+1.3 Présentation du projet
+1.4 Etat de l’art (Optionnel sauf pour les projets BI/Machine Learning)
+Chapitre 2 : Spécification des besoins
+Dans ce chapitre, il est attendu de l’étudiant d’apporter les clarifications nécessaires sur
+l’application à développer. Pour cela, il doit préciser :
+→ Le processus de développement : en précisant la méthodologie adoptée et les
+justificatifs de ce choix par rapport aux autres éventuelles
+→ La démarche : comment le sujet va être traité ? quels sont les principaux jalons ?
+quel serait le planning prévisionnel (en fonction de la méthodologie) ?
+→ Les spécifications : la partie fondamentale du projet. Il est important de préciser les
+besoins fonctionnels et non fonctionnels. Il faut, par ailleurs, savoir traduire ces
+besoins en modèle de conception clair en utilisant les diagrammes UML.
+Remarque : l’expression des besoins non-fonctionnel doit être claire et argumentée. Il ne
+suffit pas de lister les critères généraux de bon fonctionnement. Par exemple, si l’on cite le
+besoin fonctionnel « sécurité », il est attendu de préciser quels aspects seront traités
+(Disponibilité ou Intégrité ou Confidentialité ou Traçabilité) et comment cela sera pris en
+compte lors du développement et/ou déploiement.
+Ainsi, le plan proposé pour ce chapitre serait :
+Chapitre 2 : Spécification des besoins
+2.1 Processus de développement
+2.2 Vision du projet
+2.2.1 Exigences fonctionnelles
+2.2.2 Exigences non fonctionnelles
+2.3 Spécifications des exigences
+2.3.1 Diagrammes de cas d’utilisation
+2.3.2 Description textuelle des cas d’utilisation (Majeurs)
+
+7
+
+2.3.3 Diagramme de séquence
+Remarque 2 : Il est possible de rajouter d’autres diagrammes pour mieux spécifier les
+exigences fonctionnelles
+Remarque 3 : Il est inutile de représenter tous les diagrammes de séquences ou de mettre
+les descriptions textuelles de tous les cas d’utilisation. Un critère d’évaluation de la qualité
+du rapport serait le choix judicieux des cas à détailler
+
+Chapitre 3 : Architecture et Conception
+Maintenant que les besoins fonctionnels et non fonctionnels sont bien définis, il est temps
+de penser l’architecture du système à déployer et d’en proposer une conception adaptée.
+
+Ce chapitre doit permettre de répondre aux questions suivantes : Comment le système sera-
+t-il déployé ? Quelles données doit-il sauvegarder ?
+
+Les attributs utilisés dans le diagramme de classe doivent être bien définie et les règles de
+gestion doivent être explicitées.
+Les protocoles nécessaires à la bonne communication entre les différents composants du
+système doivent être précisés. Si le système déploie des API les règles d’invocation des
+services doivent être précisées.
+Ainsi, le plan proposé pour ce chapitre serait :
+Chapitre 3 : Architecture et conception
+3.1 Digramme de classe
+3.1.1 Diagramme de classe
+3.1.2 Description des classes
+3.1.3 Dictionnaire des données1
+3.2 Architecture de l’application
+3.2.1 Justification de l’architecture
+3.2.2 Diagramme de déploiement
+
+1 Dictionnaire des données ou Dictionnaire des attributs : un tableau permettant de définir d’une manière non ambigüe
+les données manipulées. Dans son format minimal, un Dictionnaire doit contenir le nom de l’attribut, son format, sa
+longueur, son type (élémentaire ou calculée), éventuellement les règles de calcul et/ou règle de gestion
+
+8
+
+Chapitre 4 : Réalisation et Tests
+Le dernier chapitre est une mise en évidence des résultats obtenus pendant le stage. Il ne
+s’agit pas d’une simple énumération des outils utilisés ou d’une série des captures d’écrans.
+Ainsi, le plan proposé pour ce chapitre serait :
+Chapitre 4 : Réalisation et tests
+4.1 Configuration de l’environnement de développement
+4.1.1 Environnement matériel
+4.1.2 Justification du choix des technologies
+4.2 Déploiement et tests
+4.2.1 Jeux de tests proposés
+4.2.2 Résultats du jeu d’essai
+Remarque 4 : les jeux de tests peuvent porter sur plusieurs scénarios. Chaque scénario doit
+avoir son propre jeu de test. Il s’agit ici de proposer un scénario complet d’utilisation avec
+des données fictives. Pour chaque étape, vous préciser le résultat attendu et le résultat
+obtenu.
+Remarque 5 : Il suffit de mettre des captures d’écrans qui font preuve de la bonne exécution
+des jeux de tests proposés. Si le test exécuté révèle une erreur, il est attendu de mettre en
+évidence le travail réalisé pour identifier l’erreur et les manipulations faites pour en apporter
+la correction nécessaire.
+
+Partie 1.2 : Méthodologie SCRUM
+Si le projet est mené selon une méthodologie SCRUM, le rapport doit mettre en évidence
+les sprints proposés. De même, l’application réelle de SCRUM doit être bien ressentie tout
+au long du rapport.
+Remarque 6 : Un projet mené selon une méthodologie SCRUM sans justificatif réel ou sans
+utilité réelle sera sanctionné lors de l’évaluation. Il est attendu de l’étudiant impliqué dans
+ce processus d’être capable d’argumenter son choix.
+
+9
+Le contenu des différentes section présentées lors de la partie précédente reste valable.
+Cependant, l’organisation de ces parties doit suivre la logique agile.
+Ainsi, le plan proposé pour un projet de développement mené avec SCRUM serait :
+Chapitre 1 : Cadre général du projet
+1.1 Présentation de l’organisme d’accueil
+1.2 Cadre du projet
+1.2.1 Analyse de l’existant
+1.2.2 Solution proposée
+1.3 Méthodologie de travail
+1.3.1 Les méthodes agiles
+1.3.2 La méthodologie SCRUM
+Chapitre 2 : Préparation du projet
+2.1 Capture des besoins
+2.1.1 Spécification des besoins
+2.1.2 Modélisation des besoins (diagramme de cas d’utilisation globale)
+2.2 Pilotage du projet avec SCRUM
+2.2.1 Equipe et rôles
+2.2.2 Le Backlog du produit
+2.2.3 Planification des releases / Sprints
+2.3 Environnement de travail
+2.3.1 Environnement matériel et outils
+2.3.2 Environnement technologies
+2.4 Architecture proposée
+Chapitre 3 : RELEASE 1
+3.1 Développement du Sprint 1 « Nom du Sprint »
+3.1.1 Backlog du Sprint 1
+3.1.2 Analyse (Diagramme de cas d’utilisation)
+3.1.3 Conception
+3.1.4 Réalisation
+
+10
+
+3.2 Développement du Sprint 2 « Nom du Sprint »
+// Même démarche que celle décrite dans le Sprint 1
+Chapitre 4 : RELEASE 2
+// Même démarche que celle décrite dans le Chapitre 3
+Remarque 7 : Il est clair que le nombre de chapitres serait fonction de nombre de releases
+programmées (Nbre Chapitre = Nbre Releases + 2)
+Remarque 8 : Comme il est obligatoire de veiller à l’équilibre entre les différents chapitres,
+le choix des releases et des sprints qu’elles contiennent doit être bien étudié et bien justifié.

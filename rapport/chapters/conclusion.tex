@@ -1,0 +1,79 @@
+% =============================================================================
+%  GENERAL CONCLUSION
+% =============================================================================
+\chapter*{General Conclusion}
+\addcontentsline{toc}{chapter}{General Conclusion}
+\markboth{General Conclusion}{General Conclusion}
+
+This work presented the design and implementation of a \textbf{CV Filter Management
+Platform}, a full-stack AI-powered Applicant Tracking System developed during a
+four-month end-of-study internship at ST2i (Société Tunisienne d'Informatique pour
+l'Ingénierie), Tunis.
+
+\textbf{Summary of work.} Starting from a manual, email-based recruitment workflow
+with no structured candidate data, no objective scoring, and no audit trail, the project
+delivered --- across four two-week sprints organized in two releases --- a complete
+platform that:
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Release 1 --- Sprint 1} delivered a fully secured, multi-role platform
+        with Keycloak OAuth2/OIDC authentication, self-registration with admin approval,
+        and administrative user management, running as a Docker Compose stack.
+
+  \item \textbf{Release 1 --- Sprint 2} delivered the complete CV ingestion pipeline:
+        automatic PDF and DOCX text extraction (PDFBox + Apache POI), structured NLP
+        parsing into MongoDB documents, Alfresco document archival, in-browser CV
+        viewing, paginated candidate browsing with filters, pipeline status management,
+        and recruitment dashboard statistics.
+
+  \item \textbf{Release 2 --- Sprint 3} delivered the AI search and scoring engine:
+        a transparent five-criteria weighted formula, natural-language smart search,
+        job description matching, cosine-similarity semantic search via Ollama vector
+        embeddings, and side-by-side candidate comparison.
+
+  \item \textbf{Release 2 --- Sprint 4} completed the platform with the interview kit
+        generator (seniority-scaled questions), the conversational HR chat assistant
+        (intent-based dispatch), the immutable MongoDB audit trail (15 action codes),
+        system diagnostics and maintenance tools, and PDF export for individual profiles
+        and shortlists.
+\end{itemize}
+
+\textbf{Contribution and added value.} The platform addresses every deficiency
+identified in the existing manual workflow: unstructured data is now parsed into
+normalized MongoDB documents; candidate selection is guided by an objective, auditable
+scoring formula; semantic search surfaces profiles that keyword matching would miss;
+original documents are archived with enterprise-grade access control in Alfresco; and
+every HR action is logged in a tamper-evident audit trail. The use of local AI inference
+via Ollama eliminates dependency on external API services, reducing cost and preserving
+data confidentiality.
+
+\textbf{Lessons learned.} The SCRUM methodology proved well-adapted to this project.
+The sprint review cycle kept the platform aligned with real HR needs, and the iterative
+delivery structure allowed AI features (scoring weights, parsing heuristics, intent
+recognition) to be refined incrementally based on observed behavior. Several non-trivial
+technical challenges were encountered and resolved: Nginx DNS staleness in Docker,
+Keycloak role mapping, Alfresco graceful degradation, and Ollama token limits.
+
+\textbf{Future improvements.} Several directions could extend the platform:
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{OCR support:} Integrate Apache Tika or Tesseract to handle scanned PDF
+        CVs that currently produce empty text extraction.
+  \item \textbf{Generative LLM integration:} Replace the rule-based chat assistant and
+        interview kit generator with a full LLM (via Ollama) for richer, context-aware
+        natural-language responses.
+  \item \textbf{Candidate portal:} Add a candidate-facing interface allowing applicants
+        to submit CVs and track their application status directly.
+  \item \textbf{Persistent conversation state:} Store chat sessions in MongoDB with a
+        TTL index to survive backend restarts and enable conversation history retrieval.
+  \item \textbf{Kubernetes deployment:} Migrate from Docker Compose to Kubernetes for
+        multi-tenant, horizontally scalable production deployment with health checks and
+        auto-scaling.
+  \item \textbf{Analytics dashboard:} Extend the recruitment dashboard with time-series
+        charts, funnel analysis (NEW $\to$ HIRED conversion rates), and skills-gap reports.
+\end{itemize}
+
+This internship project provided comprehensive hands-on experience spanning requirements
+engineering, multi-layer system design, full-stack development, AI integration, identity
+management, enterprise document archival, and containerized deployment --- forming a
+solid practical foundation for a professional career in software engineering.

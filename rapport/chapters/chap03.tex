@@ -1,0 +1,796 @@
+% =============================================================================
+%  CHAPTER 3 — RELEASE 1: AUTHENTICATION AND CV MANAGEMENT
+% =============================================================================
+\chapter{Release 1: Authentication and CV Management}
+
+Release 1 delivers the two foundational layers of the platform. Sprint 1 builds the
+secure identity and infrastructure layer that every subsequent feature depends on. Sprint 2
+then delivers the complete CV ingestion, parsing, and candidate management workflow.
+Upon completion of this release, HR users can authenticate, upload CVs, browse and filter
+candidates, view parsed profiles, and manage candidate statuses.
+
+% =============================================================================
+%  3.1  SPRINT 1 — AUTHENTICATION & INFRASTRUCTURE
+% =============================================================================
+\section{First Sprint: Authentication and Infrastructure}
+
+\subsection{Sprint Backlog}
+
+Table~\ref{tab:sprint1_backlog} presents the Sprint 1 backlog,the subset of product
+backlog items selected for this two-week iteration.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+
+\begin{table}[H]
+\caption{Table 3.1 : Sprint 1 Backlog}
+\label{tab:sprint1_backlog}
+\centering
+\begin{tabularx}{0.95\textwidth}{|p{1.3cm}|X|p{2cm}|p{1.8cm}|}
+\hline
+\rowcolor{gray!20}
+\textbf{US} & \textbf{Task Description} & \textbf{Estimated Effort} & \textbf{Status} \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-01 --- HR Staff Account Request}} \\
+\hline
+US-01 & Public self-registration form (Angular) and registration endpoint (Spring Boot) & 4 h & Done \\
+\hline
+\rowcolor{gray!5}
+US-01 & Keycloak realm setup: \texttt{cv-realm}, client \texttt{cv-frontend}, roles HR / ADMIN & 3 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-02 --- Secure Authentication}} \\
+\hline
+US-02 & Spring Security OAuth2 resource server config + JWT validation & 5 h & Done \\
+\hline
+\rowcolor{gray!5}
+US-02 & Angular Keycloak.js initialization, \texttt{AuthInterceptor}, \texttt{AuthGuard} & 4 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-03 --- Registration Approval}} \\
+\hline
+US-03 & Admin pending-registrations tab: approve (assigns HR role, enables account) / reject (deletes from Keycloak) & 6 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-04 --- User Management}} \\
+\hline
+US-04 & Admin user management page: create, edit, enable/disable, assign roles, delete & 8 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{Infrastructure Tasks}} \\
+\hline
+--- & Docker Compose stack: Keycloak, MongoDB, PostgreSQL (×2), Alfresco, Nginx, Ollama & 5 h & Done \\
+\hline
+\rowcolor{gray!5}
+--- & Nginx reverse proxy configuration with Angular SPA fallback and dynamic upstream & 3 h & Done \\
+\hline
+
+\end{tabularx}
+\end{table}
+
+\subsection{Sprint Objective}
+
+The objective of Sprint 1 is to deliver a fully secured, multi-role platform with working
+authentication, an HR staff account request flow with administrative approval, and full
+user management — running as a containerized Docker Compose stack. At the end of this
+sprint, an administrator can log in, approve or reject account requests, and manage all
+user accounts, while any approved HR user can authenticate and access the platform.
+
+\subsection{Conception}
+
+\textbf{Use case diagram.} Figure~\ref{fig:uc_sprint1} shows the use case diagram for
+Sprint 1, covering authentication and user management.
+
+\begin{figure}[htbp]
+  \centering
+  % TODO: \includegraphics[width=\textwidth]{figures/uc_sprint1.png}
+  \fbox{\parbox{0.88\textwidth}{\centering\vspace{2cm}
+    \textit{[Figure 3.1 : Sprint 1 Use Case Diagram]}\\[6pt]
+    Actor: HR Staff (Unauthenticated) — UC: Request Platform Access\\
+    Actor: Any User — UC: Login via Keycloak\\
+    Actor: Administrator — UC: Approve Account Request · Reject Account Request ·
+    Create User · Edit User · Enable/Disable User · Assign Roles · Delete User\\
+    \vspace{2cm}}}
+  \caption{Figure 3.1 : Sprint 1 use case diagram}
+  \label{fig:uc_sprint1}
+\end{figure}
+
+\textbf{Detailed use case --- UC-Register.}
+Table~\ref{tab:uc_register} provides the detailed textual description of the
+HR staff account request use case (US-01).
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+
+\begin{table}[htbp]
+\caption{Table 3.2 : Detailed Use Case --- UC-Register: HR Staff Account Request (US-01)}
+\label{tab:uc_register}
+\centering
+\begin{tabularx}{0.95\textwidth}{|p{3.5cm}|X|}
+\hline
+\rowcolor{gray!20}
+\textbf{Field} & \textbf{Description} \\
+\hline
+ID & UC-Register \\
+\hline
+\rowcolor{gray!5}
+Actor & HR Staff (Unauthenticated) \\
+\hline
+Precondition & The actor has no existing Keycloak account. \\
+\hline
+\rowcolor{gray!5}
+Trigger & The actor navigates to \texttt{/register} and submits the form. \\
+\hline
+Normal Flow &
+  1. Actor fills in username, email, first name, and last name.\newline
+  2. Frontend validates that all fields are non-empty and the email is valid.\newline
+  3. Frontend sends \texttt{POST /api/auth/register-request}.\newline
+  4. Backend creates a \textbf{disabled} Keycloak account with no roles.\newline
+  5. Success message displayed; actor told to await admin approval. \\
+\hline
+\rowcolor{gray!5}
+Alternative Flow & If the username or email already exists, HTTP 409 is returned and the
+                  actor is prompted to choose a different value. \\
+\hline
+Postcondition & A disabled Keycloak account exists, visible to admins as ``pending.'' \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{Authentication sequence diagram.}
+Figure~\ref{fig:seq_auth} illustrates the OAuth2 PKCE authentication flow between
+the Angular SPA, Keycloak, and the Spring Boot backend.
+
+\begin{figure}[htbp]
+  \centering
+  % TODO: \includegraphics[width=\textwidth]{figures/seq_auth.png}
+  \fbox{\parbox{0.88\textwidth}{\centering\vspace{2cm}
+    \textit{[Figure 3.2 : Authentication Sequence Diagram (OAuth2 PKCE)]}\\[6pt]
+    Participants: Browser/Angular · Keycloak (8080) · Spring Boot (8081)\\[4pt]
+    Bootstrap $\to$ login-required $\to$ redirect to Keycloak $\to$ user authenticates
+    $\to$ authorization code $\to$ JWT exchange $\to$ AuthInterceptor attaches Bearer
+    $\to$ Spring validates JWT via JWKS $\to$ roles extracted from \texttt{realm\_access}\\
+    \vspace{2cm}}}
+  \caption{Figure 3.2 : OAuth2 PKCE authentication sequence diagram}
+  \label{fig:seq_auth}
+\end{figure}
+
+\textbf{Class diagram --- User and Security.}
+Figure~\ref{fig:class_sprint1} shows the key classes involved in the authentication layer.
+
+\begin{figure}[htbp]
+  \centering
+  % TODO: \includegraphics[width=\textwidth]{figures/class_sprint1.png}
+  \fbox{\parbox{0.88\textwidth}{\centering\vspace{2cm}
+    \textit{[Figure 3.3 : Class Diagram --- Authentication Layer]}\\[6pt]
+    Classes: SecurityConfig · KeycloakRoleConverter · RegistrationController ·
+    KeycloakAdminService · RegisterRequestDTO · UserDTO\\
+    \vspace{2cm}}}
+  \caption{Figure 3.3 : Class diagram --- authentication layer}
+  \label{fig:class_sprint1}
+\end{figure}
+
+\subsection{Graphical Design of Models}
+
+Figure~\ref{fig:keycloklogin} shows the Keycloak login page (custom theme) as rendered
+by the platform, and Figure~\ref{fig:adminroles} shows the admin user management
+interface.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{login.png}
+    \caption{Keycloak login page}
+    \label{fig:keycloklogin}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{adminroles.png}
+    \caption{Admin user management interface}
+    \label{fig:adminroles}
+\end{figure}
+
+\newpage
+\subsection{Postman Testing}
+
+The Sprint 1 REST endpoints were tested using Postman. The following figures present
+the result of each test scenario.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{1111.png}
+    \caption{Test 1 — POST /api/auth/register-request with valid data → 200 OK}
+    \label{fig:postman_s1_t1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{postman_s1_register_duplicate.png}
+    \caption{Test 2 --- POST /api/auth/register-request with duplicate email → 400 Bad Request}
+    \label{fig:postman_s1_t2}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{NoJWT.png}
+    \caption{Test 3 --- GET /api/hr/candidates without JWT → 401 Unauthorized}
+    \label{fig:postman_s1_t3}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{HRvalidJWT.png}
+    \caption{Test 4 --- GET /api/hr/candidates with valid HR JWT → 200 OK}
+    \label{fig:postman_s1_t4}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{hrforbbiden.png}
+    \caption{Test 5 --- GET /api/admin/users with HR JWT → 403 Forbidden}
+    \label{fig:postman_s1_t5}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{approve.png}
+    \caption{Test 6 --- PUT /api/admin/users/\{id\}/approve with admin JWT → 200 OK}
+    \label{fig:postman_s1_t6}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{deleteuser.png}
+    \caption{Test 7 --- DELETE /api/admin/users/\{id\} with admin JWT → 204 No Content}
+    \label{fig:postman_s1_t7}
+\end{figure}
+
+\subsection{Realization}
+
+Sprint 1 delivered the following components:
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{SecurityConfig:} Spring Security filter chain configured as an OAuth2
+        resource server. JWT tokens are validated via Keycloak's JWKS endpoint. The
+        \texttt{/api/auth/register-request} path is left public; all other routes require
+        a valid token.
+  \item \textbf{KeycloakRoleConverter:} Reads the \texttt{realm\_access.roles} claim
+        from the JWT and maps each role to a Spring \texttt{GrantedAuthority}
+        (\texttt{ROLE\_HR} / \texttt{ROLE\_ADMIN}), enabling method-level security
+        annotations throughout the application.
+  \item \textbf{RegistrationController:} Exposes \texttt{POST /api/auth/register-request}.
+        Creates a disabled Keycloak account with no roles; the account becomes active only
+        after administrator approval.
+  \item \textbf{KeycloakAdminService:} Wraps the Keycloak Admin REST API to approve
+        (enable account + assign HR role), reject (delete account), create, edit,
+        enable/disable, and delete user accounts.
+  \item \textbf{Angular bootstrap:} \texttt{KeycloakService} initialized with
+        \texttt{login-required} mode. \texttt{AuthInterceptor} attaches the Bearer token
+        to every outgoing HTTP request. \texttt{AuthGuard} protects all authenticated
+        routes.
+  \item \textbf{Docker Compose stack:} All services (Keycloak, MongoDB, PostgreSQL,
+        Alfresco, Nginx, Ollama, backend, frontend) orchestrated with a single
+        \texttt{docker compose up} command.
+\end{itemize}
+
+% =============================================================================
+%  3.2  SPRINT 2 — CV UPLOAD & CANDIDATE MANAGEMENT
+% =============================================================================
+\section{Second Sprint: CV Upload and Candidate Management}
+
+\subsection{Sprint Backlog}
+
+Table~\ref{tab:sprint2_backlog} presents the Sprint 2 backlog.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+
+\begin{table}[H]
+\caption{Table 3.4 : Sprint 2 Backlog}
+\label{tab:sprint2_backlog}
+\centering
+\begin{tabularx}{0.95\textwidth}{|p{1.3cm}|X|p{2cm}|p{1.8cm}|}
+\hline
+\rowcolor{gray!20}
+\textbf{US} & \textbf{Task Description} & \textbf{Estimated Effort} & \textbf{Status} \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-05 --- CV Upload}} \\
+\hline
+US-05 & CV upload endpoint: multipart validation (PDF/DOCX, max 10 MB) & 4 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-06 --- Automatic CV Parsing}} \\
+\hline
+US-06 & \texttt{CvTextExtractorService}: PDFBox (PDF) and Apache POI (DOCX) dispatch & 5 h & Done \\
+\hline
+\rowcolor{gray!5}
+US-06 & \texttt{CandidateParserService}: 10+ field heuristics (name, email, phone, skills, etc.) & 10 h & Done \\
+\hline
+US-06 & \texttt{AlfrescoService}: file upload, node ID storage, document state management & 5 h & Done \\
+\hline
+\rowcolor{gray!5}
+US-06 & \texttt{AuditLogService}: write \texttt{CV\_UPLOADED} entry after successful upload & 2 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-07 --- View \& Edit Candidate Profile}} \\
+\hline
+US-07 & \texttt{EditCandidateComponent}: view/edit all parsed fields + inline CV viewer (iframe) & 8 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-08 --- CV Viewing \& Download}} \\
+\hline
+US-08 & CV stream endpoint (in-browser view) + CV download endpoint & 3 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-09 --- Candidate List \& Filtering}} \\
+\hline
+US-09 & Paginated candidate list with server-side filtering (skill, seniority, status) & 7 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-10 --- Shortlist \& Pipeline Status}} \\
+\hline
+US-10 & Shortlist toggle endpoint + pipeline status update endpoint & 3 h & Done \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{US-11 --- Recruitment Dashboard}} \\
+\hline
+US-11 & Dashboard statistics endpoint + \texttt{DashboardComponent} (counts, charts) & 5 h & Done \\
+\hline
+
+\end{tabularx}
+\end{table}
+
+\subsection{Sprint Objective}
+
+The objective of Sprint 2 is to deliver the complete CV ingestion and candidate
+management workflow. At the end of this sprint, an HR user can upload a CV (PDF or DOCX),
+immediately see the automatically parsed structured profile, browse and filter the full
+candidate list, view or download the original CV file, manage the candidate's pipeline
+status and shortlist flag, and consult recruitment statistics on the dashboard.
+
+\subsection{Conception}
+
+\textbf{Use case diagram.} Figure~\ref{fig:uc_sprint2} shows the Sprint 2 use cases.
+
+\begin{figure}[htbp]
+  \centering
+  % TODO: \includegraphics[width=\textwidth]{figures/uc_sprint2.png}
+  \fbox{\parbox{0.88\textwidth}{\centering\vspace{2cm}
+    \textit{[Figure 3.6 : Sprint 2 Use Case Diagram]}\\[6pt]
+    Actor: HR User / Administrator\\
+    UCs: Upload CV · View/Edit Profile · View CV · Download CV · Browse Candidates ·
+    Filter Candidates · Shortlist · Update Status · View Dashboard\\
+    \vspace{2cm}}}
+  \caption{Figure 3.6 : Sprint 2 use case diagram}
+  \label{fig:uc_sprint2}
+\end{figure}
+
+\textbf{Detailed use case --- UC-Upload.}
+Table~\ref{tab:uc_upload} provides the detailed specification of the CV upload use case.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+\begin{table}[htbp]
+\caption{Table 3.5 : Detailed use case --- UC-Upload (US-05 / US-06)}
+\label{tab:uc_upload}
+\centering
+\begin{tabularx}{0.95\textwidth}{|p{3.5cm}|X|}
+\hline
+\rowcolor{gray!20}
+\textbf{Field} & \textbf{Description} \\
+\hline
+ID            & UC-Upload \\
+\hline
+\rowcolor{gray!5}
+Actor         & HR User, Administrator \\
+\hline
+Precondition  & The actor is authenticated with the HR or ADMIN role. \\
+\hline
+\rowcolor{gray!5}
+Trigger       & The actor selects a file on the Upload page and clicks ``Upload.'' \\
+\hline
+Normal Flow   &
+  1. Actor navigates to \texttt{/upload} and selects a PDF or DOCX ($\leq$ 10 MB).\newline
+  2. Frontend validates type and size client-side.\newline
+  3. File sent via \texttt{POST /api/hr/candidates/upload} (multipart).\newline
+  4. Backend validates format and size server-side.\newline
+  5. Text extracted: PDFBox (PDF) or Apache POI (DOCX).\newline
+  6. Structured fields parsed from extracted text.\newline
+  7. Original file archived in Alfresco; node ID stored.\newline
+  8. Candidate document saved in MongoDB.\newline
+  9. Audit log entry \texttt{CV\_UPLOADED} created.\newline
+  10. Success toast shown; actor redirected to the parsed profile. \\
+\hline
+\rowcolor{gray!5}
+Alternative   & If Alfresco is unavailable (step 7), upload proceeds; document state
+                set to \texttt{LEGACY\_MISSING}; warning logged. \\
+\hline
+Exception     & File $>$ 10 MB or wrong format: HTTP 400.\newline
+                Duplicate email: HTTP 409. \\
+\hline
+\rowcolor{gray!5}
+Postcondition & Candidate document in MongoDB with all parsed fields and Alfresco node
+                reference. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{CV processing pipeline.}
+Figure~\ref{fig:cv_pipeline} shows the sequential processing steps for every uploaded CV.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.42cm,
+  step/.style={draw, rounded corners=2pt, minimum width=10cm, minimum height=0.65cm,
+               align=center, fill=gray!8, font=\small},
+  arr/.style={-{Stealth[length=4pt]}, thick}
+]
+\node[step] (s1) {1.\ File Upload (PDF / DOCX, max 10 MB) via \texttt{POST /api/hr/candidates/upload}};
+\node[step, below=of s1] (s2) {2.\ Text Extraction\ (PDFBox \textbar\ Apache POI)};
+\node[step, below=of s2] (s3) {3.\ Structured Parsing\ (regex + NLP keyword heuristics)};
+\node[step, below=of s3] (s4) {4.\ Validation \& Parsing Warning Generation};
+\node[step, below=of s4] (s5) {5.\ Alfresco Document Archival (node ID stored)};
+\node[step, below=of s5] (s6) {6.\ MongoDB Persistence (Candidate document created)};
+\node[step, below=of s6] (s7) {7.\ Audit Log Entry:\ \texttt{CV\_UPLOADED}};
+\draw[arr](s1)--(s2); \draw[arr](s2)--(s3); \draw[arr](s3)--(s4);
+\draw[arr](s4)--(s5); \draw[arr](s5)--(s6); \draw[arr](s6)--(s7);
+\end{tikzpicture}
+\caption{Figure 3.7 : CV upload and processing pipeline}
+\label{fig:cv_pipeline}
+\end{figure}
+
+\textbf{Parsing engine design.}
+The CV ingestion pipeline is split into two distinct services with complementary
+responsibilities. \texttt{CvTextExtractorService} is responsible solely for converting
+the binary file into a plain-text string; it dispatches on the file extension and
+delegates to the appropriate library: Apache PDFBox for PDF files and Apache POI for
+DOCX files. For PDF documents, \texttt{Loader.loadPDF()} reads the entire file into
+memory and \texttt{PDFTextStripper.getText()} walks the PDF's internal character stream,
+reconstructing the textual content while preserving line order. This mechanism requires
+the document to contain a text layer; scanned or image-only PDFs produce an empty
+string and trigger a parsing warning advising the user to provide a text-selectable
+file. For DOCX files, \texttt{XWPFDocument.getParagraphs()} iterates every paragraph
+in document order and appends its text content.
+
+\texttt{CandidateParserService} receives the raw text string and applies a sequence of
+regex and keyword-matching heuristics to populate each structured field. Before any
+extraction, the raw text is normalized: Unicode diacritics are stripped via NFD
+decomposition, excess whitespace is collapsed, and all comparison is performed in
+lowercase --- an essential step for French-language CVs that contain accented
+characters. Table~\ref{tab:parser_strategies} summarizes the extraction strategy for
+each field.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+\begin{table}[H]
+\caption{Table 3.7 : CandidateParserService --- field extraction strategies}
+\label{tab:parser_strategies}
+\centering
+\begin{tabularx}{0.98\textwidth}{|p{3.8cm}|X|}
+\hline
+\rowcolor{gray!20}
+\textbf{Field} & \textbf{Extraction strategy} \\
+\hline
+Full name
+  & Two-pass scan of the first 40 lines. Pass 1 targets an ALL-CAPS sequence of
+    2--4 alphabetic words (length 5--35 characters), which is the most reliable
+    signal. Pass 2 falls back to any properly-cased name candidate that passes
+    noise-heading and education-keyword exclusion filters. \\
+\hline
+\rowcolor{gray!5}
+Email
+  & Single regex match: \texttt{[A-Za-z0-9+\_.–]+@[A-Za-z0-9.–]+\textbackslash.[A-Za-z]\{2,\}}.
+    Uniqueness is enforced at the service layer before persistence. \\
+\hline
+Phone
+  & Tunisian-format regex covering international prefixes (\texttt{+216},
+    \texttt{00216}, bare \texttt{216}) and compact 8-digit numbers beginning with
+    the national mobile prefixes 2, 4, 5, or 9. Matches whose digit string resembles
+    a date are rejected. The result is normalized to the canonical
+    \texttt{+216 XX XXX XXX} format. \\
+\hline
+\rowcolor{gray!5}
+Address
+  & Four-tier priority system. Tier 1: a line prefixed by an address label
+    (\textit{Adresse:}, \textit{Location:}, etc.). Tier 2: a city + Tunisia/Tunisie
+    co-occurrence in the top contact block (first 25 lines). Tier 3: the same
+    city-country pattern anywhere else in the document. Tier 4: a bare city name
+    in the contact block. Institution names (ISET, Université, Lycée, etc.) are
+    explicitly excluded to prevent school addresses from being returned. \\
+\hline
+Skills
+  & Word-boundary keyword matching against a curated list of 45+ technologies.
+    Short or punctuation-containing tokens (C, C++, .NET) use a custom boundary
+    pattern to avoid false positives inside longer identifiers. \\
+\hline
+\rowcolor{gray!5}
+Years of experience
+  & Three strategies applied in order: (1) explicit "\textit{X years}" or
+    "\textit{X ans}" mention in the experience section; (2) a month-count phrase
+    ("\textit{X mois}"); (3) date-span inference from four-digit year values
+    (20xx) found in the experience section, computing current year minus earliest
+    year found. Student profiles (\textit{étudiant}, \textit{stagiaire}) default
+    to 0. \\
+\hline
+Seniority level
+  & Derived from years of experience: $\leq 2$ years $\to$ Junior;
+    $\leq 5$ years $\to$ Mid; $> 5$ years $\to$ Senior. \\
+\hline
+\rowcolor{gray!5}
+Job title
+  & Preferred: the first line after the candidate's name that contains a known
+    title term (developer, engineer, analyst, intern, etc.) within a 6-line window.
+    Fallback: the first matching line within the first 25 lines of the document. \\
+\hline
+Highest degree
+  & Keyword detection in the education section (PhD, Master, Licence, BTS, DUT,
+    Baccalauréat, etc.), ordered by academic level. \\
+\hline
+\rowcolor{gray!5}
+Section entries
+  & Heading detection identifies the start of education, experience, project, and
+    certification blocks. Lines are collected until the next known section heading
+    is encountered, filtered for noise, and stored up to a configurable entry limit. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Fields that cannot be reliably extracted (name unknown, email absent, phone not found,
+job title ambiguous, address uncertain, skills list empty) are recorded as parsing
+warnings on the \texttt{Candidate} document and the candidate's status is automatically
+set to \texttt{NEEDS\_REVIEW} instead of \texttt{NEW}, prompting the HR user to
+complete the profile manually. The full normalized text is also persisted as
+\texttt{extractedText} on the document, providing the raw material for the Ollama
+embedding pipeline introduced in Sprint 3.
+
+\textbf{Class diagram --- Candidate entity.}
+Figure~\ref{fig:class_sprint2} shows the \texttt{Candidate} MongoDB document class and
+its embedded sub-documents.
+
+\begin{figure}[htbp]
+  \centering
+  % TODO: \includegraphics[width=\textwidth]{figures/class_candidate.png}
+  \fbox{\parbox{0.88\textwidth}{\centering\vspace{2cm}
+    \textit{[Figure 3.8 : Class Diagram --- Candidate and Sub-Documents]}\\[6pt]
+    Candidate $\langle$composed of$\rangle$ EducationEntry · ExperienceEntry · ProjectEntry\\
+    Key fields: id · fullName · email · skills · seniorityLevel · yearsOfExperience ·
+    alfrescoNodeId · documentState · status · shortlisted · embedding · createdAt\\
+    \vspace{2cm}}}
+  \caption{Figure 3.8 : Class diagram --- Candidate entity}
+  \label{fig:class_sprint2}
+\end{figure}
+
+Table~\ref{tab:candidate_fields} describes the principal fields of the \texttt{Candidate}
+MongoDB document.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+\begin{table}[htbp]
+\caption{Table 3.6 : Candidate document --- principal fields}
+\label{tab:candidate_fields}
+\centering
+\begin{tabularx}{0.98\textwidth}{|p{4cm}|p{3.2cm}|X|}
+\hline
+\rowcolor{gray!20}
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+fullName          & String                   & Heuristic extraction from first non-empty CV lines \\
+\hline
+\rowcolor{gray!5}
+email             & String                   & Regex-extracted; uniqueness enforced \\
+\hline
+phone             & String                   & Regex-extracted (international formats) \\
+\hline
+\rowcolor{gray!5}
+skills            & List$<$String$>$         & Matched against 45+ known technologies \\
+\hline
+languages         & List$<$String$>$         & Detected spoken languages \\
+\hline
+\rowcolor{gray!5}
+yearsOfExperience & Double                   & Computed from experience date spans \\
+\hline
+seniorityLevel    & String                   & Junior / Mid / Senior \\
+\hline
+\rowcolor{gray!5}
+currentJobTitle   & String                   & Most recent job title \\
+\hline
+highestDegree     & String                   & Highest educational qualification \\
+\hline
+\rowcolor{gray!5}
+educationEntries  & List$<$EducationEntry$>$ & Parsed education blocks \\
+\hline
+experienceEntries & List$<$ExperienceEntry$>$& Parsed work history blocks \\
+\hline
+\rowcolor{gray!5}
+projectEntries    & List$<$ProjectEntry$>$   & Parsed personal/professional projects \\
+\hline
+alfrescoNodeId    & String                   & Alfresco document node identifier \\
+\hline
+\rowcolor{gray!5}
+documentState     & String                   & ACTIVE / MISSING / LEGACY\_MISSING / UNVERIFIED \\
+\hline
+status            & String                   & NEW $\to$ NEEDS\_REVIEW $\to$ \ldots $\to$ HIRED/REJECTED \\
+\hline
+\rowcolor{gray!5}
+shortlisted       & Boolean                  & HR shortlist flag \\
+\hline
+parsingWarnings   & List$<$String$>$         & Missing-field alerts from the parser \\
+\hline
+\rowcolor{gray!5}
+embedding         & List$<$Double$>$         & Ollama vector (added in Sprint 3) \\
+\hline
+createdAt         & LocalDateTime            & Upload timestamp \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Graphical Design of Models}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{upload.png}
+    \caption{CV upload page}
+    \label{fig:screenshot_upload}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{parsed(edit1).png}
+    \caption{ Parsed candidate profile view 1/2}
+    \label{fig:screenshot_profile}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{parsed(edit2).png}
+    \caption{Parsed candidate profile view 2/2}
+    \label{fig:screenshot_profile2}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{canlist1.png}
+    \caption{Candidate list with column filters 1/2}
+    \label{fig:screenshot_candidates}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{canlist2.png}
+    \caption{Candidate list with column filters 2/2}
+    \label{fig:screenshot_candidates2}
+\end{figure}
+\newpage
+\subsection{Postman Testing}
+
+The Sprint 2 REST endpoints were tested using Postman. The following figures present
+the result of each test scenario.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{uploadV.png}
+    \caption{Test 1 --- POST /api/hr/candidates/upload with valid PDF ($<$10 MB) → 200 OK}
+    \label{fig:postman_s2_t1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{uplarge.png}
+    \caption{Test 2 --- POST /api/hr/candidates/upload with file $>$10 MB → 400 Bad Request}
+    \label{fig:postman_s2_t2}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{unsupported.png}
+    \caption{Test 3 --- POST /api/hr/candidates/upload with unsupported format (.txt) → 400 Bad Request}
+    \label{fig:postman_s2_t3}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{conflit.png}
+    \caption{Test 4 --- POST /api/hr/candidates/upload with duplicate email CV → 409 Conflict}
+    \label{fig:postman_s2_t4}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{pagi.png}
+    \caption{Test 5 --- GET /api/hr/candidates with HR JWT → 200 OK (paginated list)}
+    \label{fig:postman_s2_t5}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{idprofile.png}
+    \caption{Test 6 --- GET /api/hr/candidates/\{id\} → 200 OK (candidate profile)}
+    \label{fig:postman_s2_t6}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{status.png}
+    \caption{Test 7 --- PUT /api/hr/candidates/\{id\}/status → 200 OK}
+    \label{fig:postman_s2_t7}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{fav.png}
+    \caption{Test 8 --- PUT /api/hr/candidates/\{id\}/shortlist → 200 OK}
+    \label{fig:postman_s2_t8}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{cview.png}
+    \caption{Test 9 --- GET /api/hr/candidates/\{id\}/cv/view → 200 OK (PDF stream)}
+    \label{fig:postman_s2_t9r}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{stats.png}
+    \caption{Test 10 --- GET /api/hr/dashboard/stats → 200 OK (recruitment statistics)}
+    \label{fig:postman_s2_t10}
+\end{figure}
+
+\subsection{Realization}
+
+Sprint 2 delivered the following components:
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{CvTextExtractorService:} Dispatches text extraction based on the file's
+        MIME type. PDF files are processed with Apache PDFBox
+        (\texttt{PDFTextStripper}); DOCX files with Apache POI
+        (\texttt{XWPFWordExtractor}). Unsupported formats are rejected with HTTP 400.
+  \item \textbf{CandidateParserService:} Applies regex and keyword heuristics to the
+        extracted text to populate 10+ structured fields: full name, email, phone,
+        skills (matched against a list of 45+ known technologies), seniority level,
+        years of experience, current job title, highest degree, education entries, and
+        experience entries. Missing fields produce parsing warnings stored alongside
+        the candidate document.
+  \item \textbf{AlfrescoService:} Uploads the original CV file to Alfresco Content
+        Repository via CMIS and stores the returned node ID in the candidate document.
+        If Alfresco is unavailable, the upload pipeline continues and sets
+        \texttt{documentState} to \texttt{LEGACY\_MISSING}.
+  \item \textbf{CandidateController:} Exposes paginated listing with server-side
+        filters (skill, seniority, status), profile view/edit, CV stream and download,
+        shortlist toggle, and pipeline status update endpoints.
+  \item \textbf{DashboardController:} Aggregates and returns recruitment statistics
+        (total candidates, seniority distribution, top skills) consumed by the Angular
+        dashboard component.
+  \item \textbf{GlobalExceptionHandler:} A Spring \texttt{@ControllerAdvice} that
+        catches all service exceptions and returns standardized JSON error responses
+        with HTTP status codes, error message, and request path.
+\end{itemize}

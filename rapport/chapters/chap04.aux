@@ -1,0 +1,132 @@
+\relax 
+\providecommand\zref@newlabel[2]{}
+\providecommand\hyper@newdestlabel[2]{}
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Release 2: AI Features and Administration}{65}{chapter.4}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Third Sprint: AI Search and Scoring}{65}{section.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.1}Sprint Backlog}{65}{subsection.4.1.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Table 4.1 : Sprint 3 backlog}}{66}{table.caption.67}\protected@file@percent }
+\newlabel{tab:sprint3_backlog}{{4.1}{66}{Table 4.1 : Sprint 3 backlog}{table.caption.67}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.2}Sprint Objective}{66}{subsection.4.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.3}Conception}{67}{subsection.4.1.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces Figure 4.1 : Sprint 3 use case diagram}}{67}{figure.caption.68}\protected@file@percent }
+\newlabel{fig:uc_sprint3}{{4.1}{67}{Figure 4.1 : Sprint 3 use case diagram}{figure.caption.68}{}}
+\newlabel{eq:score}{{4.1}{67}{Conception}{equation.4.1}{}}
+\newlabel{eq:cosine}{{4.2}{67}{Conception}{equation.4.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Figure 4.2 : AI quick search sequence diagram}}{68}{figure.caption.69}\protected@file@percent }
+\newlabel{fig:seq_search}{{4.2}{68}{Figure 4.2 : AI quick search sequence diagram}{figure.caption.69}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.3}{\ignorespaces Figure 4.3 : Class diagram --- AI services}}{68}{figure.caption.70}\protected@file@percent }
+\newlabel{fig:class_sprint3}{{4.3}{68}{Figure 4.3 : Class diagram --- AI services}{figure.caption.70}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.4}Graphical Design of Models}{69}{subsection.4.1.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.4}{\ignorespaces AI quick search results with score breakdown "Junior frontend developer}}{69}{figure.caption.71}\protected@file@percent }
+\newlabel{fig:screenshot_search}{{4.4}{69}{AI quick search results with score breakdown "Junior frontend developer}{figure.caption.71}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.5}Postman Testing}{69}{subsection.4.1.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.5}{\ignorespaces Figure 4.5 : Job description matching interface}}{70}{figure.caption.72}\protected@file@percent }
+\newlabel{fig:screenshot_jd}{{4.5}{70}{Figure 4.5 : Job description matching interface}{figure.caption.72}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.6}{\ignorespaces Figure 4.6 : Candidate comparison interface}}{70}{figure.caption.73}\protected@file@percent }
+\newlabel{fig:screenshot_compare}{{4.6}{70}{Figure 4.6 : Candidate comparison interface}{figure.caption.73}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.7}{\ignorespaces Test 1 --- POST /api/hr/candidates/smart-search: ``junior frontend developer'' → 200 OK (ranked list)}}{71}{figure.caption.74}\protected@file@percent }
+\newlabel{fig:postman_s3_t1}{{4.7}{71}{Test 1 --- POST /api/hr/candidates/smart-search: ``junior frontend developer'' → 200 OK (ranked list)}{figure.caption.74}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.8}{\ignorespaces Test 2 --- POST /api/hr/candidates/smart-search: unknown technology → 200 OK (empty list)}}{72}{figure.caption.75}\protected@file@percent }
+\newlabel{fig:postman_s3_t2}{{4.8}{72}{Test 2 --- POST /api/hr/candidates/smart-search: unknown technology → 200 OK (empty list)}{figure.caption.75}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.9}{\ignorespaces Test 3 --- POST /api/hr/candidates/job-match with valid job description → 200 OK (ranked list)}}{73}{figure.caption.76}\protected@file@percent }
+\newlabel{fig:postman_s3_t3}{{4.9}{73}{Test 3 --- POST /api/hr/candidates/job-match with valid job description → 200 OK (ranked list)}{figure.caption.76}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.10}{\ignorespaces Test 4 --- POST /api/hr/candidates/job-match with empty body → 200 OK}}{74}{figure.caption.77}\protected@file@percent }
+\newlabel{fig:postman_s3_t4}{{4.10}{74}{Test 4 --- POST /api/hr/candidates/job-match with empty body → 200 OK}{figure.caption.77}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.11}{\ignorespaces Test 5 --- POST /api/hr/candidates/compare with 2 valid IDs → 200 OK (comparison result)}}{75}{figure.caption.78}\protected@file@percent }
+\newlabel{fig:postman_s3_t5}{{4.11}{75}{Test 5 --- POST /api/hr/candidates/compare with 2 valid IDs → 200 OK (comparison result)}{figure.caption.78}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.12}{\ignorespaces Test 6 --- POST /api/hr/candidates/compare with unknown candidate ID → 404 Not Found}}{76}{figure.caption.79}\protected@file@percent }
+\newlabel{fig:postman_s3_t6}{{4.12}{76}{Test 6 --- POST /api/hr/candidates/compare with unknown candidate ID → 404 Not Found}{figure.caption.79}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.13}{\ignorespaces Test 7 --- POST /api/admin/embeddings/regenerate (admin JWT) → 200 OK}}{77}{figure.caption.80}\protected@file@percent }
+\newlabel{fig:postman_s3_t7}{{4.13}{77}{Test 7 --- POST /api/admin/embeddings/regenerate (admin JWT) → 200 OK}{figure.caption.80}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.6}Realization}{77}{subsection.4.1.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Fourth Sprint: Advanced Features and Administration}{78}{section.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Sprint Backlog}{78}{subsection.4.2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Table 4.3 : Sprint 4 backlog}}{79}{table.caption.81}\protected@file@percent }
+\newlabel{tab:sprint4_backlog}{{4.2}{79}{Table 4.3 : Sprint 4 backlog}{table.caption.81}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Sprint Objective}{80}{subsection.4.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.3}Conception}{80}{subsection.4.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.14}{\ignorespaces Figure 4.7 : Sprint 4 use case diagram}}{80}{figure.caption.82}\protected@file@percent }
+\newlabel{fig:uc_sprint4}{{4.14}{80}{Figure 4.7 : Sprint 4 use case diagram}{figure.caption.82}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Table 4.4 : Supported chat intents}}{81}{table.caption.83}\protected@file@percent }
+\newlabel{tab:chat_intents}{{4.3}{81}{Table 4.4 : Supported chat intents}{table.caption.83}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Table 4.5 : AuditLog document fields}}{81}{table.caption.84}\protected@file@percent }
+\newlabel{tab:auditlog}{{4.4}{81}{Table 4.5 : AuditLog document fields}{table.caption.84}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.5}{\ignorespaces Table 4.6 : Tracked audit action codes}}{82}{table.caption.85}\protected@file@percent }
+\newlabel{tab:audit_actions}{{4.5}{82}{Table 4.6 : Tracked audit action codes}{table.caption.85}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.4}Graphical Design of Models}{82}{subsection.4.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.5}Postman Testing}{82}{subsection.4.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4.15}{\ignorespaces Figure 4.8 : HR chat assistant sequence diagram}}{83}{figure.caption.86}\protected@file@percent }
+\newlabel{fig:seq_chat}{{4.15}{83}{Figure 4.8 : HR chat assistant sequence diagram}{figure.caption.86}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.16}{\ignorespaces Figure 4.9 : Class diagram --- Sprint 4 services}}{83}{figure.caption.87}\protected@file@percent }
+\newlabel{fig:class_sprint4}{{4.16}{83}{Figure 4.9 : Class diagram --- Sprint 4 services}{figure.caption.87}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.17}{\ignorespaces Figure 4.10 : Smart HR assistant conversational interface}}{84}{figure.caption.88}\protected@file@percent }
+\newlabel{fig:screenshot_chat}{{4.17}{84}{Figure 4.10 : Smart HR assistant conversational interface}{figure.caption.88}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.18}{\ignorespaces Figure 4.11 : Audit log administration page}}{84}{figure.caption.89}\protected@file@percent }
+\newlabel{fig:screenshot_audit}{{4.18}{84}{Figure 4.11 : Audit log administration page}{figure.caption.89}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.19}{\ignorespaces Figure 4.12 : System diagnostics and maintenance interface}}{85}{figure.caption.90}\protected@file@percent }
+\newlabel{fig:screenshot_diagnostics}{{4.19}{85}{Figure 4.12 : System diagnostics and maintenance interface}{figure.caption.90}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.20}{\ignorespaces Test 1 --- POST /api/chat: ``find senior Java developers'' → 200 OK (results + action buttons)}}{85}{figure.caption.91}\protected@file@percent }
+\newlabel{fig:postman_s4_t1}{{4.20}{85}{Test 1 --- POST /api/chat: ``find senior Java developers'' → 200 OK (results + action buttons)}{figure.caption.91}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.21}{\ignorespaces Test 2 --- POST /api/chat: ``compare candidate A vs B'' → 200 OK (comparison result)}}{86}{figure.caption.92}\protected@file@percent }
+\newlabel{fig:postman_s4_t2}{{4.21}{86}{Test 2 --- POST /api/chat: ``compare candidate A vs B'' → 200 OK (comparison result)}{figure.caption.92}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.22}{\ignorespaces Test 3 --- POST /api/chat: unrecognized query → 200 OK (fallback message)}}{87}{figure.caption.93}\protected@file@percent }
+\newlabel{fig:postman_s4_t3}{{4.22}{87}{Test 3 --- POST /api/chat: unrecognized query → 200 OK (fallback message)}{figure.caption.93}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.23}{\ignorespaces Test 4 --- POST /api/hr/candidates/\{id\}/interview-kit with valid ID → 200 OK (interview kit)}}{88}{figure.caption.94}\protected@file@percent }
+\newlabel{fig:postman_s4_t4}{{4.23}{88}{Test 4 --- POST /api/hr/candidates/\{id\}/interview-kit with valid ID → 200 OK (interview kit)}{figure.caption.94}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.24}{\ignorespaces Test 5 --- POST /api/hr/candidates/\{id\}/interview-kit with unknown ID → 404 Not Found}}{89}{figure.caption.95}\protected@file@percent }
+\newlabel{fig:postman_s4_t5}{{4.24}{89}{Test 5 --- POST /api/hr/candidates/\{id\}/interview-kit with unknown ID → 404 Not Found}{figure.caption.95}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.25}{\ignorespaces Test 6 --- GET /api/admin/audit-logs (no filter, admin JWT) → 200 OK (paginated log)}}{90}{figure.caption.96}\protected@file@percent }
+\newlabel{fig:postman_s4_t6}{{4.25}{90}{Test 6 --- GET /api/admin/audit-logs (no filter, admin JWT) → 200 OK (paginated log)}{figure.caption.96}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.26}{\ignorespaces Test 7 --- GET /api/admin/audit-logs?action=CV\_UPLOADED → 200 OK (filtered results)}}{91}{figure.caption.97}\protected@file@percent }
+\newlabel{fig:postman_s4_t7}{{4.26}{91}{Test 7 --- GET /api/admin/audit-logs?action=CV\_UPLOADED → 200 OK (filtered results)}{figure.caption.97}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.27}{\ignorespaces Test 8 --- GET /api/admin/audit-logs?dateFrom=2026-05-01\&dateTo=2026-05-31 → 200 OK (date-filtered results)}}{91}{figure.caption.98}\protected@file@percent }
+\newlabel{fig:postman_s4_t8}{{4.27}{91}{Test 8 --- GET /api/admin/audit-logs?dateFrom=2026-05-01\&dateTo=2026-05-31 → 200 OK (date-filtered results)}{figure.caption.98}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.28}{\ignorespaces Test 9 --- GET /api/admin/audit-logs/export?format=csv → 200 OK (CSV file download)}}{92}{figure.caption.99}\protected@file@percent }
+\newlabel{fig:postman_s4_t9new}{{4.28}{92}{Test 9 --- GET /api/admin/audit-logs/export?format=csv → 200 OK (CSV file download)}{figure.caption.99}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.29}{\ignorespaces Test 10 --- GET /api/admin/diagnostics (admin JWT) → 200 OK (system statistics)}}{92}{figure.caption.100}\protected@file@percent }
+\newlabel{fig:postman_s4_t10}{{4.29}{92}{Test 10 --- GET /api/admin/diagnostics (admin JWT) → 200 OK (system statistics)}{figure.caption.100}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.30}{\ignorespaces Test 11 --- POST /api/admin/maintenance/verify-alfresco (admin JWT) → 200 OK}}{93}{figure.caption.101}\protected@file@percent }
+\newlabel{fig:postman_s4_t11}{{4.30}{93}{Test 11 --- POST /api/admin/maintenance/verify-alfresco (admin JWT) → 200 OK}{figure.caption.101}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.31}{\ignorespaces Test 12 --- GET /api/hr/candidates/\{id\}/export (HR JWT) → 200 OK (PDF file)}}{94}{figure.caption.102}\protected@file@percent }
+\newlabel{fig:postman_s4_t12}{{4.31}{94}{Test 12 --- GET /api/hr/candidates/\{id\}/export (HR JWT) → 200 OK (PDF file)}{figure.caption.102}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.6}Realization}{94}{subsection.4.2.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.6}{\ignorespaces Table 4.8 : Key technical challenges and solutions}}{96}{table.caption.103}\protected@file@percent }
+\newlabel{tab:challenges}{{4.6}{96}{Table 4.8 : Key technical challenges and solutions}{table.caption.103}{}}
+\@setckpt{chapters/chap04}{
+\setcounter{page}{97}
+\setcounter{equation}{2}
+\setcounter{enumi}{5}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{part}{0}
+\setcounter{chapter}{4}
+\setcounter{section}{2}
+\setcounter{subsection}{6}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{31}
+\setcounter{table}{6}
+\setcounter{float@type}{4}
+\setcounter{LT@tables}{1}
+\setcounter{LT@chunks}{5}
+\setcounter{caption@flags}{2}
+\setcounter{continuedfloat}{0}
+\setcounter{subfigure}{0}
+\setcounter{subtable}{0}
+\setcounter{parentequation}{0}
+\setcounter{section@level}{0}
+\setcounter{Item}{11}
+\setcounter{Hfootnote}{0}
+\setcounter{bookmark@seq@number}{63}
+\setcounter{mdf@globalstyle@cnt}{0}
+\setcounter{mdfcountframes}{0}
+\setcounter{mdf@env@i}{0}
+\setcounter{mdf@env@ii}{0}
+\setcounter{mdf@zref@counter}{0}
+}

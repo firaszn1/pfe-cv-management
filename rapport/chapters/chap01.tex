@@ -1,0 +1,268 @@
+% =============================================================================
+%  CHAPTER 1 — CONTEXT OF THE PROJECT
+% =============================================================================
+\chapter{Context of the Project}
+
+% ─── 1.1 Introduction ────────────────────────────────────────────────────────
+\section{Introduction}
+
+The digital transformation of human resources management has become a strategic priority
+for organizations across all sectors. As companies receive an ever-growing volume of
+applications, the manual processing of CVs has proven to be time-consuming, error-prone,
+and inadequate for the pace of modern recruitment.
+
+This chapter presents the general context of the internship project carried out at
+\textbf{ST2i} (Société Tunisienne d'Informatique pour l'Ingénierie), Les Berges du Lac 2,
+Tunis. The host organization is first introduced, followed by a study of the existing
+recruitment workflow and its limitations, a presentation of the proposed solution, and
+finally a justification of the SCRUM development methodology adopted throughout the project.
+
+% ─── 1.2 Host Organization ───────────────────────────────────────────────────
+\section{Host Organization}
+
+\subsection{About ST2i}
+
+\textbf{ST2i} (Société Tunisienne d'Informatique pour l'Ingénierie) is a Tunisian IT
+services and engineering company founded in \textbf{1992}, headquartered at \textit{1 Avenue
+du Dollar, Les Jardins du Lac II, Tunis, Tunisia}. Figure~\ref{fig:placeholder} shows
+the company logo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\linewidth]{logo.png}
+    \caption{ST2i company logo}
+    \label{fig:placeholder}
+\end{figure}
+
+ST2i is a subsidiary of \textbf{STUDI}, an international multidisciplinary engineering
+group, granting it access to a broad network of expertise and project experience. The
+company employs approximately \textbf{118 professionals} and operates in more than
+\textbf{15 countries} across North Africa, Sub-Saharan Africa, Europe, the Gulf region,
+and North America, with engagements in Tunisia, Algeria, Senegal, Côte d'Ivoire,
+Burkina Faso, Mali, Saudi Arabia, and Canada. Table~\ref{tab:st2i_facts} summarizes the
+key facts about ST2i.
+
+\begin{table}[H]
+  \centering
+  \caption{ST2i Key Facts}
+  \label{tab:st2i_facts}
+  \renewcommand{\arraystretch}{1.6}
+  \setlength{\belowrulesep}{0pt}
+  \setlength{\aboverulesep}{0pt}
+  \begin{tabularx}{0.85\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4cm} X}
+    \toprule
+    \rowcolor{gray!15}
+    \textbf{Attribute} & \textbf{Details} \\
+    \midrule
+    Full Name           & Société Tunisienne d'Informatique pour l'Ingénierie \\
+    \rowcolor{gray!5}
+    Founded             & 1992 \\
+    Headquarters        & 1 Avenue du Dollar, Les Jardins du Lac II, Tunis, Tunisia \\
+    \rowcolor{gray!5}
+    Parent Group        & STUDI (International Engineering Group) \\
+    Employees           & $\approx$ 118 professionals \\
+    \rowcolor{gray!5}
+    International Reach & 15+ countries (North Africa, Europe, Gulf, Americas) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Areas of Expertise}
+
+ST2i's service portfolio is organized around four core pillars :
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Information Systems Engineering:} Custom software development, enterprise
+        application integration, and modernization of legacy systems for public and
+        private sector clients.
+  \item \textbf{Geographic Information Systems (GIS) \& Geomatics:} Spatial data platforms
+        for water management, agriculture, urban planning, and infrastructure projects.
+  \item \textbf{E-Government \& Digital Transformation:} Electronic service portals and
+        digital administrative workflows for ministries and public agencies.
+  \item \textbf{Telecommunications Integration:} Deployment and integration of
+        telecommunications infrastructures and network management solutions.
+\end{itemize}
+
+ST2i serves clients spanning public administration, banking and finance, health, education,
+water and agriculture, and telecommunications, making it an excellent environment for an
+enterprise software development internship.
+
+% ─── 1.3 Project Context ─────────────────────────────────────────────────────
+\section{Project Context}
+
+\subsection{Analyzing the Existing}
+
+ST2i manages a recurring volume of job applications across its departments and project
+teams. The existing recruitment workflow is entirely manual and document-centric:
+
+\begin{itemize}[leftmargin=2cm]
+  \item CVs arrive by email or physical submission in heterogeneous formats (PDF, DOCX,
+        and occasionally scanned images).
+  \item HR personnel read each CV manually to extract relevant information, skills,
+        experience level, education, and contact details.
+  \item Shortlisting requires comparing free-text documents side by side, with no
+        structured scoring or ranking mechanism.
+  \item CV files are stored in shared network folders without versioning, access control,
+        or a unified search interface.
+  \item There is no centralized candidate pool, making it impossible to efficiently
+        re-evaluate previously submitted profiles for new positions.
+  \item No audit trail exists to record who reviewed, modified, or acted on a
+        candidate's file.
+\end{itemize}
+
+Figure~\ref{fig:existing_workflow} illustrates the current manual workflow.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{workflow.png}
+    \caption{Current manual recruitment workflow}
+    \label{fig:existing_workflow}
+\end{figure}
+
+\subsection{Criticizing the Existing}
+
+A critical analysis of the current workflow reveals the following deficiencies:
+
+\begin{enumerate}[leftmargin=2cm, label=\textbf{\arabic*.}]
+  \item \textbf{Unstructured data:} CV information exists only as unstructured prose.
+        There is no normalized representation of skills, experience, or qualifications
+        that can be queried or compared programmatically.
+  \item \textbf{No objective scoring:} Candidate selection relies entirely on subjective
+        judgment, introducing inconsistency and potential bias into the shortlisting
+        process.
+  \item \textbf{No semantic retrieval:} Simple keyword filtering misses semantically
+        related profiles. A search for ``DevOps engineer'' would not surface a profile
+        describing ``infrastructure automation specialist.''
+  \item \textbf{Poor document traceability:} Shared folder storage lacks version history,
+        access logs, and formal retention policies, raising operational and compliance
+        concerns.
+  \item \textbf{No audit trail:} There is no record of who viewed, modified, or acted on
+        a candidate's profile, making process auditing impossible.
+  \item \textbf{Limited scalability:} The manual process cannot scale with ST2i's growing
+        international project portfolio, where the volume of incoming applications
+        increases proportionally.
+\end{enumerate}
+
+\subsection{Identified Problem}
+
+The core problem can be stated as follows:
+
+\begin{quote}
+\itshape
+ST2i lacks a centralized, automated system for collecting, parsing, and ranking candidate
+CVs. The existing manual workflow is slow, inconsistent, and unable to leverage the
+information contained in candidate profiles, resulting in suboptimal hiring decisions and
+unnecessary HR overhead.
+\end{quote}
+
+\subsection{Proposed Solution}
+
+To address these deficiencies, a \textbf{CV Filter Management Platform} is proposed, a
+full-stack, AI-powered Applicant Tracking System (ATS) that automates the CV processing
+pipeline and equips HR teams with intelligent candidate discovery tools.
+Table~\ref{tab:solution_features} summarizes the key features of the proposed platform.
+
+\begin{table}[H]
+  \centering
+  \caption{Key Features of the Proposed Platform}
+  \label{tab:solution_features}
+  \renewcommand{\arraystretch}{1.6}
+  \setlength{\belowrulesep}{0pt}
+  \setlength{\aboverulesep}{0pt}
+  \begin{tabularx}{0.95\textwidth}{>{\bfseries\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X}
+    \toprule
+    \rowcolor{gray!15}
+    Feature & Description \\
+    \midrule
+    CV Parsing
+      & Structured field extraction from PDF and DOCX via NLP heuristics (PDFBox + Apache POI). \\
+    \rowcolor{gray!5}
+    AI Scoring Engine
+      & Weighted multi-criteria ranking: skills 40\%, title 20\%, seniority 20\%, experience 15\%, semantic 5\%. \\
+    Semantic Search
+      & Vector embeddings via Ollama for cosine-similarity search. \\
+    \rowcolor{gray!5}
+    JD Matching
+      & Automatic ranking against a pasted job description. \\
+    Candidate Comparison
+      & Side-by-side skill, seniority, and experience comparison. \\
+    \rowcolor{gray!5}
+    Interview Kit
+      & Auto-generated technical, HR, and clarification questions. \\
+    HR Chat Assistant
+      & Conversational assistant with intent-based dispatch. \\
+    \rowcolor{gray!5}
+    Document Archive
+      & Alfresco storage with access control and document state tracking. \\
+    Security \& RBAC
+      & Keycloak OAuth2/OIDC with HR and ADMIN roles. \\
+    \rowcolor{gray!5}
+    Audit Trail
+      & Immutable MongoDB audit log for every platform action (uploads, edits, deletions, AI queries), with date-range filtering and one-click CSV / TXT export for compliance reporting. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ─── 1.4 Development Methodology ─────────────────────────────────────────────
+\section{Development Methodology}
+
+\subsection{Agile Approach}
+
+Given the exploratory and iterative nature of this project , particularly the AI
+features whose behavior must be continuously validated , an \textbf{Agile} development
+approach was adopted. Agile promotes:
+
+\begin{itemize}[leftmargin=2cm]
+  \item incremental delivery of working software over exhaustive up-front planning;
+  \item continuous feedback and adaptation to evolving requirements;
+  \item close collaboration between the intern and the company supervisor; and
+  \item early and frequent integration of all system layers.
+\end{itemize}
+
+Agile is particularly well-suited to internship projects where the problem space deepens
+as the developer gains domain knowledge and requirements may be refined in progress.
+
+\subsection{SCRUM Implementation}
+
+\textbf{SCRUM} was chosen as the agile framework because it provides the structured
+ceremonies and artefacts needed to manage a complex multi-layer integration
+(authentication, document storage, AI inference, REST API, and SPA) within a fixed
+internship timeline.
+
+Figure~\ref{fig:scrum_process} illustrates the SCRUM process as applied in this project.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{scrum.png}
+    \caption{The SCRUM process as applied in this project}
+    \label{fig:scrum_process}
+\end{figure}
+
+The SCRUM artefacts and events applied are: Product Backlog, Sprint Backlog, Sprint
+Planning, Daily Stand-Up, Sprint Review, Sprint Retrospective, and a shippable
+Increment at the end of each sprint. The project is structured around a
+\textbf{Sprint 0} (preparation) and two releases, each containing two two-week sprints:
+
+\begin{itemize}[leftmargin=2cm]
+  \item \textbf{Sprint 0:} Project preparation, requirements capture, backlog, architecture.
+  \item \textbf{Release 1 (Sprints 1--2):} Authentication \& Infrastructure + CV Management.
+  \item \textbf{Release 2 (Sprints 3--4):} AI Search \& Scoring + Advanced Features \& Administration.
+\end{itemize}
+
+% ─── 1.5 Conclusion ──────────────────────────────────────────────────────────
+\section{Conclusion}
+
+This chapter established the general context of the project. ST2i, a Tunisian IT
+engineering company with a strong track record in information systems and e-government
+solutions, was presented as the internship host organization. The analysis of its existing
+manual CV processing workflow revealed six critical deficiencies: unstructured data, no
+objective scoring, no semantic retrieval, poor document traceability, no audit trail, and
+limited scalability. The proposed solution, a full-stack AI-powered ATS, addresses
+each of these gaps, including a complete audit trail module that records every platform
+action and provides administrators with date-range filtering and exportable logs (CSV and
+TXT) for traceability and compliance purposes. The choice of the SCRUM methodology was justified by the iterative
+nature of the project and the need to validate AI components incrementally.
+
+The next chapter details the project preparation phase (Sprint 0): requirements
+specification, product backlog, release planning, development environment, and system
+architecture.

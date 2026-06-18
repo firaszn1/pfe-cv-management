@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8081/actuator/health)",
+      "Bash(curl -s http://localhost:8081/api/hr/candidates?page=0\\\\&size=5)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:27017)",
+      "Bash(mongosh --quiet --eval \"db.runCommand\\({ping:1}\\)\" mongodb://localhost:27017/cvdb)",
+      "Bash(python3 -c ' *)",
+      "Bash(Get-ChildItem -Path \"c:\\\\dev\" -Force)",
+      "Bash(Select-Object Name, FullName)",
+      "Bash(Sort-Object Name)",
+      "PowerShell(New-Item -ItemType Directory -Force \"c:\\\\dev\\\\pfe-cv-management\\\\docs\\\\technical-overview\")",
+      "Bash(cd /c/dev/pfe-cv-management && find . -type f \\\\\\( -name \"*.py\" -o -name \"*.java\" -o -name \"*.kt\" \\\\\\) | grep -E \"\\(chat|copilot|assistant|ai|llm\\)\" | head -20)",
+      "Read(//c/c/dev/**)",
+      "Bash(cd /c/dev/pfe-cv-management && find . -maxdepth 3 -type f -name \"*.py\" 2>/dev/null | head -30)",
+      "Bash(cd /c/dev/pfe-cv-management && ls -la)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}

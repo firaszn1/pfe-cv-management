@@ -1,0 +1,68 @@
+Introduction générale 1
+1 Context of the Project 2
+1.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2 Host Organization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.1 About Teamwill . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+1.2.2 Areas of Expertise . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3 Project Context . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+1.3.1 Analyzing the Existing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+1.3.2 Criticizing the Existing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3.3 Identified Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.3.4 Proposed Solution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+1.4 Development Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.4.1 Agile Approach . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.4.2 SCRUM Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+1.5 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+2 Sprint 0 : Project Preparation 10
+2.1 Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2 Specification of Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2.1 Identification of System Actors . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2.2 Functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+2.2.3 Non-Functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.2.4 Use Case Diagram (Global) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+2.3 SCRUM Project Management . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.3.1 Team Roles and Responsibilities . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.3.2 Product Backlog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+2.4 Sprint and Release Planning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+2.4.1 Release Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+iv
+2.5 Development Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.5.1 Hardware Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.5.2 Software Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.5.3 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+3 Release 1 : Authentication and User Management 24
+3.1 First Sprint : Authentication and Role Management . . . . . . . . . . . . . . . . . . 25
+3.1.1 Sprint Backlog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+3.1.2 Sprint Objective . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+3.1.3 Conception . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+3.1.4 Graphical Design of Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+3.1.5 Postman Testing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+3.1.6 Realization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.2 Second Sprint : User Creation, Teams, and Solutions Setup . . . . . . . . . . . . . . 36
+3.2.1 Sprint Backlog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+3.2.2 Sprint Objective . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+3.2.3 Conception . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+3.2.4 Graphical Design of Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+3.2.5 Postman Testing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+3.2.6 Realization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+4 Release 2 : Competency Matrix Development 42
+4.1 Third Sprint : Competency Matrix Modeling and Visualization . . . . . . . . . . . . 43
+4.1.1 Sprint Backlog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+4.1.2 Sprint Objective . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+4.1.3 Conception . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+4.1.4 Graphical Design of Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+4.1.5 Postman Testing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+4.1.6 Realization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+4.2 Fourth Sprint : KPI Settings and Excel Score Uploads/Exports . . . . . . . . . . . . 49
+4.2.1 Sprint Backlog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+4.2.2 Sprint Objective . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+v
+4.2.3 Conception . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+4.2.4 Graphical Design of Models . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+4.2.5 Postman Testing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+4.2.6 Realization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Conclusion générale 56
+Bibliographie 57
+Annexes 58
+Annexe 1. Exemple d’annexe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+Annexe 2. Entreprise . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59

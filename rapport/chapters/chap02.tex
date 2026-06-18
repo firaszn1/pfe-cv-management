@@ -1,0 +1,683 @@
+% =============================================================================
+%  CHAPTER 2 — SPRINT 0: PROJECT PREPARATION
+% =============================================================================
+\chapter{Sprint 0: Project Preparation}
+
+% ─── 2.1 Introduction ────────────────────────────────────────────────────────
+\section{Introduction}
+
+Before a single line of code is written, a rigorous preparation phase is essential to
+ensure that the development effort is well-directed and that all stakeholders share a
+common understanding of the system to be built. This chapter documents Sprint 0 ---
+the preparation sprint --- which covers: requirements specification, global use case
+modeling, SCRUM team definition and product backlog, release and sprint planning,
+development environment setup, and the proposed system architecture.
+
+% ─── 2.2 Specification of Requirements ───────────────────────────────────────
+\section{Specification of Requirements}
+In this section, we begin by identifying the various Actors who interact with our platform. Then, we
+enumerate the functional and non-functional needs.
+
+
+\subsection{Identification of System Actors}
+Three distinct actors interact with the platform, each with a different scope of access
+and responsibility.
+
+\begin{itemize}
+
+  \item \textbf{HR User:} A company employee responsible for recruitment. Can upload CVs, search and rank
+        candidates, shortlist, export, and use all AI features. Must be approved by an
+        Administrator before gaining access.
+
+  \item \textbf{Administrator:} A privileged user who inherits all HR capabilities and additionally manages user
+        accounts, consults the audit log, monitors system health, and runs maintenance
+        operations.
+\end{itemize}
+
+\subsection{Functional Requirements}
+The functional requirements are derived from the actor analysis and describe what the
+system must allow each actor to do.
+
+\begin{itemize}
+
+
+  \item \textbf{Authentication and CV Management:}
+  \begin{itemize}
+    \item \textbf{HR User:} Can log in securely using Keycloak OAuth2/OIDC credentials.
+    \item \textbf{HR User:} Can upload a candidate CV in PDF or DOCX format (maximum 10 MB).
+  \end{itemize}
+
+  \item \textbf{Candidate Search and Exploration:}
+  \begin{itemize}
+    \item \textbf{HR User:} Can browse the candidate list with filters based on skill, seniority, and status.
+    \item \textbf{HR User:} Can perform AI-powered natural-language candidate searches.
+    \item \textbf{HR User:} Can match all candidates against a pasted job description.
+    \item \textbf{HR User:} Can use the conversational HR assistant to explore the candidate pool interactively.
+  \end{itemize}
+
+  \item \textbf{Candidate Profile Management:}
+  \begin{itemize}
+    \item \textbf{HR User:} Can view and edit a parsed candidate profile.
+    \item \textbf{HR User:} Can view the original CV directly in the browser and download it.
+    \item \textbf{HR User:} Can shortlist candidates and manage their pipeline status.
+    \item \textbf{HR User:} Can compare two or more candidates side by side.
+  \end{itemize}
+
+  \item \textbf{AI-Powered Recruitment Tools:}
+  \begin{itemize}
+    \item \textbf{HR User:} Can generate a tailored interview kit for a selected candidate.
+    \item \textbf{HR User:} Can export a candidate profile or the full shortlist as a PDF report.
+    \item \textbf{HR User:} Can view the recruitment dashboard with aggregated statistics.
+  \end{itemize}
+
+  \item \textbf{User and Platform Administration:}
+  \begin{itemize}
+    \item \textbf{Administrator:} Can approve or reject pending user registration requests.
+    \item \textbf{Administrator:} Can manage user accounts, including creating, editing, enabling or disabling, assigning roles, and deleting accounts.
+    \item \textbf{Administrator:} Can consult the full platform audit log with filtering by actor, action type, keyword, and date range, and can export the log history as a CSV or TXT file for compliance reporting.
+    \item \textbf{Administrator:} Can view system diagnostics and trigger maintenance operations.
+  \end{itemize}
+
+\end{itemize}
+
+\subsection{Non-Functional Requirements}
+Non-functional requirements define the quality constraints that the system must satisfy.
+
+\begin{itemize}
+
+  \item \textbf{Security:} All endpoints, with the exception of public registration and
+  health checks, require a valid Keycloak JWT. Role-based access control (RBAC) is
+  enforced at both HTTP routing and method levels via Spring Security. Password
+  management is fully delegated to Keycloak.
+
+  \item \textbf{Performance:} CV parsing and embedding generation must complete within
+  5 seconds for a standard two-page PDF. The candidate list must load within 2 seconds
+  for up to 10\,000 records, supported by server-side pagination.
+
+  \item \textbf{Scalability:} The containerized Docker Compose architecture allows
+  horizontal scaling of the backend service independently of the databases and identity
+  layers, ensuring the system can grow without structural changes.
+
+  \item \textbf{Reliability:} Failures in optional integrations such as Alfresco or
+  Ollama must not crash the core CV upload flow. The system must degrade gracefully,
+  displaying appropriate warning messages while keeping essential functionality intact.
+
+  \item \textbf{Maintainability:} Backend packages are clearly separated into
+  controller, service, repository, model, and DTO layers. All configuration is
+  externalized via environment variables to simplify updates and environment management.
+
+  \item \textbf{Auditability:} Every significant user action is recorded in the audit
+  log, capturing the actor's username, role, action code, timestamp, and relevant
+  contextual details to ensure full traceability. Administrators can filter entries
+  by date range and export the complete audit history in CSV or TXT format for
+  compliance and reporting purposes.
+
+  \item \textbf{Portability:} The full stack runs on any machine with Docker and Docker
+  Compose installed, with no operating-system-specific dependencies outside of the
+  containers.
+
+\end{itemize}
+
+\subsection{Use Case Diagram (Global)}
+
+Figure~\ref{fig:uc_global} presents the global use case diagram of the platform,
+showing all actors and their primary interactions with the system.
+
+\begin{figure}[H]
+  \centering
+  % TODO: \includegraphics[width=\textwidth]{figures/uc_global.png}
+  \fbox{\parbox{0.88\textwidth}{\centering\vspace{2.5cm}
+    \textit{[Figure 2.1 : Global Use Case Diagram]}\\[6pt]
+    Actors: HR Staff (Unauthenticated) · HR User · Administrator\\[4pt]
+    HR Staff (Unauthenticated): Request Platform Access\\
+    HR User: Login · Upload CV · Browse · Search · JD Match · View/Edit Profile ·
+    View/Download CV · Shortlist · Update Status · Compare · Interview Kit ·
+    HR Chat · Export · Dashboard\\
+    Administrator: (all HR use cases) + Approve/Reject Account Request · Manage Users ·
+    View Audit Log · Filter by Date Range · Export Audit Logs (CSV/TXT) · Diagnostics\\
+    \vspace{2.5cm}}}
+  \caption{Figure 2.1 : Global use case diagram}
+  \label{fig:uc_global}
+\end{figure}
+
+% ─── 2.3 SCRUM Project Management ────────────────────────────────────────────
+\section{SCRUM Project Management}
+
+\subsection{Team Roles and Responsibilities}
+The SCRUM team for this project is composed of three roles. Given the internship context,
+the intern fulfills both the Development Team role, while the academic supervisor assumes
+the SCRUM Master role.
+
+\begin{itemize}
+
+  \item \textbf{Product Owner : \textit{Mr Nidhal}} Defines and prioritizes
+  the product backlog, validates each sprint increment, and makes scope decisions.
+
+  \item \textbf{SCRUM Master : \textit{Mrs Sana Refai}} Facilitates SCRUM
+  ceremonies, removes blockers, and ensures the process is followed consistently.
+
+  \item \textbf{Development Team : \textit{Firas Zayani}} Designs, implements, tests,
+  and documents all platform features across all sprints.
+
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{scrum_roles.png}
+    \caption{Scrum team (Product Owner, SCRUM Master, and two developers).}
+    \label{fig:scrum team}
+\end{figure}
+
+\subsection{Product Backlog}
+
+The product backlog is the single ordered list of all work required to build the platform.
+Each item is expressed as a user story with a priority level (High / Medium / Low) and
+an assigned sprint. Table~\ref{tab:product_backlog} presents the full product backlog.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+
+\begin{longtable}{|p{2.5cm}|p{1.3cm}|p{8cm}|p{2cm}|p{1.5cm}|}
+
+\caption{Table 2.5 : Product Backlog}\label{tab:product_backlog} \\
+\hline
+\rowcolor{gray!20}
+\textbf{Actor} & \textbf{ID} & \textbf{User Story} & \textbf{Priority} & \textbf{Sprint} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{gray!20}
+\textbf{Actor} & \textbf{ID} & \textbf{User Story} & \textbf{Priority} & \textbf{Sprint} \\
+\hline
+\endhead
+\hline
+\multicolumn{5}{r}{\textit{Continued on next page}} \\
+\endfoot
+\hline
+\endlastfoot
+
+% ── Any User ──────────────────────────────────────────────────────────────
+\multicolumn{5}{|l|}{\cellcolor{gray!15}\textbf{Any User}} \\
+\hline
+Any User & US-01 & As any user, I can log in securely via Keycloak OAuth2/OIDC. & High & 1 \\
+\hline
+
+% ── Administrator ─────────────────────────────────────────────────────────
+\multicolumn{5}{|l|}{\cellcolor{gray!15}\textbf{Administrator}} \\
+\hline
+Administrator & US-02 & As an admin, I can approve or reject pending registration requests to control platform access. & High & 1 \\
+\hline
+Administrator & US-03 & As an admin, I can create, edit, enable/disable, and delete user accounts. & High & 1 \\
+\hline
+Administrator & US-04 & As an admin, I can view the full audit log filtered by actor, action type, keyword, or date range, and export the results as a CSV or TXT file for compliance reporting. & High & 4 \\
+\hline
+Administrator & US-05 & As an admin, I can view system diagnostics (embedding coverage, Alfresco sync) and trigger maintenance operations. & Medium & 4 \\
+\hline
+
+% ── HR User ───────────────────────────────────────────────────────────────
+\multicolumn{5}{|l|}{\cellcolor{gray!15}\textbf{HR User}} \\
+\hline
+HR User & US-06 & As an HR user, I can upload a CV (PDF or DOCX, max 10 MB) so it is processed automatically. & High & 2 \\
+\hline
+HR User & US-07 & As an HR user, I can view and edit all parsed fields of a candidate profile. & High & 2 \\
+\hline
+HR User & US-08 & As an HR user, I can view the original CV in-browser and download it at any time. & Medium & 2 \\
+\hline
+HR User & US-09 & As an HR user, I can browse the candidate list with column filters (skill, seniority, status). & High & 2 \\
+\hline
+HR User & US-10 & As an HR user, I can shortlist a candidate and advance their status through the recruitment pipeline. & Medium & 2 \\
+\hline
+HR User & US-11 & As an HR user, I can view a dashboard showing recruitment statistics (total candidates, seniority distribution, top skills). & Medium & 2 \\
+\hline
+HR User & US-12 & As an HR user, I can type a natural-language query (e.g., ``senior Java developer with Docker'') and receive a ranked list of matching candidates. & High & 3 \\
+\hline
+HR User & US-13 & As an HR user, I can paste a full job description and have the system automatically rank all candidates against its requirements. & High & 3 \\
+\hline
+HR User & US-14 & As an HR user, I can select two or more candidates to compare their skills, seniority, and experience side by side. & Medium & 3 \\
+\hline
+HR User & US-15 & As an HR user, I can generate a tailored interview kit (technical, HR, and clarification questions) for any candidate. & Medium & 4 \\
+\hline
+HR User & US-16 & As an HR user, I can use a floating chat assistant to search, compare, or summarize candidates using natural language. & Medium & 4 \\
+\hline
+HR User & US-17 & As an HR user, I can export a candidate profile or the full shortlist as a downloadable PDF report. & Low & 4 \\
+\hline
+
+% ── System ────────────────────────────────────────────────────────────────
+\multicolumn{5}{|l|}{\cellcolor{gray!15}\textbf{System}} \\
+\hline
+System & US-18 & As the system, I automatically extract and parse structured fields (name, email, skills, experience, education) from uploaded CVs. & High & 2 \\
+\hline
+System & US-19 & As the system, I generate and store a vector embedding for every candidate to power semantic search. & High & 3 \\
+\hline
+
+\end{longtable}
+
+% ─── 2.4 Sprint and Release Planning ─────────────────────────────────────────
+\section{Sprint and Release Planning}
+
+\subsection{Release Overview}
+The project is organized into \textbf{two releases} and \textbf{four two-week
+development sprints}, preceded by Sprint 0 (preparation). Table~\ref{tab:sprint_plan}
+presents the sprint and release plan.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+
+\begin{table}[H]
+\caption{Sprint and Release Plan}
+\label{tab:sprint_plan}
+\centering
+\begin{tabularx}{0.95\textwidth}{|p{2.2cm}|p{5.5cm}|p{2.2cm}|X|}
+\hline
+\rowcolor{gray!20}
+\textbf{Sprint} & \textbf{Name} & \textbf{Duration} & \textbf{User Stories} \\
+\hline
+Sprint 0 & Project Preparation & Weeks 0--1 & --- (planning) \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{Release 1 --- Core Platform}} \\
+\hline
+Sprint 1 & Authentication \& Infrastructure   & Weeks 2--3 & US-01 to US-05 \\
+\hline
+Sprint 2 & CV Upload \& Candidate Management  & Weeks 4--5 & US-06 to US-11 \\
+\hline
+
+\multicolumn{4}{|l|}{\cellcolor{gray!15}\textbf{Release 2 --- AI Features \& Administration}} \\
+\hline
+Sprint 3 & AI Search \& Scoring               & Weeks 6--7 & US-12 to US-15 \\
+\hline
+Sprint 4 & Advanced Features \& Administration & Weeks 8--9 & US-16 to US-19 \\
+\hline
+
+\end{tabularx}
+\end{table}
+
+Figure~\ref{fig:gantt} presents the project chronogram (Gantt chart).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/gantt.png}
+  \caption{Figure 2.2 : Project Gantt chart (chronogram)}
+  \label{fig:gantt}
+\end{figure}
+
+% ─── 2.5 Development Environment ─────────────────────────────────────────────
+\section{Development Environment}
+
+\subsection{Hardware Environment}
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+
+\begin{table}[H]
+\caption{Hardware Environment}
+\label{tab:hardware}
+\centering
+\begin{tabularx}{0.85\textwidth}{|p{4.5cm}|X|}
+\hline
+\rowcolor{gray!20}
+\textbf{Component} & \textbf{Specification} \\
+\hline
+Development Machine & Windows 11 Pro\\
+\hline
+\rowcolor{gray!5}
+Processor           & Intel Core i5 12th Gen, 2.5 GHz\\
+\hline
+RAM                 & 16 GB \\
+\hline
+Graphics                & NVIDIA GeForce RTX 4060 Ti \\
+\hline
+\rowcolor{gray!5}
+Storage             & 1 To NVMe \\
+\hline
+Network             & Wired Ethernet \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Software Environment}
+The following tools were used throughout the development and testing of the platform.
+
+\begin{itemize}
+
+    \item \textbf{Spring Tool Suite (STS):} The primary IDE for backend development in
+    Java and Spring Boot. Built on top of Eclipse, STS provides dedicated Spring
+    support including bean visualization, application configuration assistance, and
+    an integrated Spring Boot dashboard for running and monitoring services.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\linewidth]{springboot.png}
+        \caption{Logo of Spring Tool Suite}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{Visual Studio Code:} The editor used for frontend development
+    in Angular and TypeScript. Chosen for its lightweight footprint, rich extension
+    ecosystem, IntelliSense support, and seamless GitHub integration.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.2\linewidth]{Visual_Studio_Code_1.35_icon.svg.png}
+        \caption{Logo of Visual Studio Code}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{GitHub:} The remote repository platform used for hosting the codebase,
+    managing pull requests, and conducting code reviews. It served as the central
+    collaboration and versioning point across all development sprints.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.2\linewidth]{25231.png}
+        \caption{Logo of GitHub}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{Docker Desktop:} Used to containerize all platform services
+    including the backend, frontend, databases, Keycloak, and Ollama. Docker Compose
+    was used to orchestrate multi-container startup and networking with a single command.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.2\linewidth]{image.png}
+        \caption{Logo of Docker Desktop}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{PostgreSQL:} The relational database used internally by Keycloak
+    (user realm data, sessions) and Alfresco (content metadata). All candidate
+    profiles, audit logs, and recruitment data are stored in MongoDB.
+   \begin{figure}[H]
+       \centering
+       \includegraphics[width=0.25\linewidth]{Postgresql_elephant.svg.png}
+       \caption{Logo of PostgreSQL}
+       \label{fig:placeholder}
+   \end{figure}
+
+    \item \textbf{MongoDB Compass:} The graphical interface used to inspect,
+    query, and validate data stored in MongoDB during development and debugging. It
+    provided a clear view of candidate documents, vector embeddings, and audit records.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\linewidth]{mongodb-compass-logo.png}
+        \caption{Logo of MongoDB Compass}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{Keycloak:} The open-source identity and access management solution
+    used to handle authentication and authorization across the platform. It provides
+    OAuth2/OIDC-based login, role-based access control, and user registration approval
+    workflows, fully integrated with Spring Security.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\linewidth]{1719467024359.png}
+        \caption{Logo of Keycloak}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{Postman:} Used for testing and documenting all REST API
+    endpoints throughout development. Collections were organized per sprint to validate
+    each feature before frontend integration.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.3\linewidth]{postman-api-platform-logo-png_seeklogo-446859.png}
+        \caption{Logo of Postman}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{Overleaf:} The online LaTeX editor used for writing and collaborating
+    on this report. Its real-time compilation and cloud-based storage made it ideal
+    for producing a professional academic document throughout the internship.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.15\linewidth]{overleaf-o-logo-primary.jpg}
+        \caption{Logo of Overleaf}
+        \label{fig:placeholder}
+    \end{figure}
+
+    \item \textbf{StarUML:} The UML modeling tool used to design all diagrams
+    throughout the project, including use case diagrams, class diagrams, and sequence
+    diagrams. Its support for standard UML notation and MDJ export format made it
+    well suited for academic and technical documentation.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.25\linewidth]{Staruml_logo (1).png}
+        \caption{Logo of StarUML}
+        \label{fig:placeholder}
+    \end{figure}
+
+\end{itemize}
+\newpage
+Table~\ref{tab:tech_stack} presents the full technology stack of the platform.
+
+\renewcommand{\arraystretch}{1.6}
+\setlength{\belowrulesep}{0pt}
+\setlength{\aboverulesep}{0pt}
+
+\begin{table}[H]
+\caption{Table 2.9 : Technology Stack}
+\label{tab:tech_stack}
+\centering
+\begin{tabularx}{0.95\textwidth}{|p{3.8cm}|p{2.5cm}|X|}
+\hline
+\rowcolor{gray!20}
+\textbf{Technology} & \textbf{Version} & \textbf{Role} \\
+\hline
+
+\multicolumn{3}{|l|}{\cellcolor{gray!15}\textbf{Backend}} \\
+\hline
+Java            & 21 LTS   & Runtime language \\
+\hline
+\rowcolor{gray!5}
+Spring Boot     & 4.0.5    & Application framework \\
+\hline
+Spring Security & ---      & OAuth2 resource server, RBAC \\
+\hline
+\rowcolor{gray!5}
+Apache PDFBox   & 3.0.3    & PDF text extraction \\
+\hline
+Apache POI      & 5.4.1    & DOCX text extraction \\
+\hline
+\rowcolor{gray!5}
+Maven           & 3.9.x    & Build and dependency management \\
+\hline
+
+\multicolumn{3}{|l|}{\cellcolor{gray!15}\textbf{Frontend}} \\
+\hline
+Angular         & 20.3.0   & SPA framework (standalone components) \\
+\hline
+\rowcolor{gray!5}
+TypeScript      & 5.9.2    & Typed JavaScript \\
+\hline
+Keycloak.js     & 26.2.3   & Browser-side OIDC client \\
+\hline
+
+\multicolumn{3}{|l|}{\cellcolor{gray!15}\textbf{Data \& Services}} \\
+\hline
+\rowcolor{gray!5}
+MongoDB         & 8.0      & Primary candidate data store \\
+\hline
+PostgreSQL      & 16       & Keycloak and Alfresco metadata \\
+\hline
+\rowcolor{gray!5}
+Keycloak        & 26.6.0   & Identity and Access Management \\
+\hline
+Alfresco CE     & ---      & Enterprise document repository \\
+\hline
+\rowcolor{gray!5}
+Ollama          & ---      & Local AI inference server \\
+\hline
+embeddinggemma  & ---      & Vector embedding model (via Ollama) \\
+\hline
+
+\multicolumn{3}{|l|}{\cellcolor{gray!15}\textbf{Infrastructure}} \\
+\hline
+\rowcolor{gray!5}
+Docker Compose  & ---      & Multi-container orchestration \\
+\hline
+Nginx           & 1.27     & Reverse proxy and static asset serving \\
+\hline
+
+\end{tabularx}
+\end{table}
+
+\subsection{Proposed Architecture}
+The platform follows a \textbf{layered N-tier architecture} with five layers:
+
+\begin{enumerate}[leftmargin=2cm, label=\textbf{Layer \arabic*.}]
+  \item \textbf{Presentation} : Angular 20 SPA served by Nginx. Renders UI and
+        communicates exclusively with the API layer.
+  \item \textbf{API} : Spring Boot 4 REST controllers. Validate HTTP requests, enforce
+        authentication, and delegate to service methods.
+  \item \textbf{Business Logic} : Spring Boot services. Implement CV parsing, scoring,
+        AI features, document management, and administration.
+  \item \textbf{Data} : MongoDB 8 (candidates + audit logs) and PostgreSQL 16
+        (Keycloak + Alfresco metadata).
+  \item \textbf{External Services} : Keycloak (IAM), Alfresco (document store),
+        Ollama (local AI inference).
+\end{enumerate}
+
+Figure~\ref{fig:architecture} presents the system architecture diagram.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=1.4cm and 2.2cm,
+  %% Layer band
+  band/.style={
+    draw=gray!40, rounded corners=6pt,
+    minimum height=1.8cm, align=left,
+    inner sep=6pt, font=\footnotesize\bfseries\color{gray!60}
+  },
+  %% Main service boxes
+  corebox/.style={
+    draw=black!70, fill=white, rounded corners=5pt,
+    minimum width=4.2cm, minimum height=1.1cm,
+    align=center, font=\small, thick, drop shadow
+  },
+  %% Database boxes
+  dbbox/.style={
+    draw=black!50, fill=blue!6, rounded corners=5pt,
+    minimum width=3.0cm, minimum height=1.0cm,
+    align=center, font=\small, thick
+  },
+  %% External service boxes
+  extbox/.style={
+    draw=black!50, fill=orange!8, rounded corners=5pt,
+    minimum width=3.0cm, minimum height=1.0cm,
+    align=center, font=\small, thick
+  },
+  %% Arrows
+  arr/.style={
+    -{Stealth[length=5pt]}, very thick, black!55
+  },
+  arrdash/.style={
+    -{Stealth[length=5pt]}, thick, dashed, gray!60
+  },
+  %% Arrow labels
+  lbl/.style={
+    font=\scriptsize\itshape, fill=white,
+    inner sep=2pt, rounded corners=2pt
+  }
+]
+
+%% ═══════════════════════════════════════════════════════════
+%% LAYER BANDS
+%% ═══════════════════════════════════════════════════════════
+\filldraw[draw=gray!30, fill=blue!3, rounded corners=6pt]
+  (-5.8, 0.7) rectangle (5.8,-0.7)
+  node[pos=0, above right, font=\footnotesize\bfseries\color{gray!55},
+       xshift=4pt, yshift=-14pt] {Presentation Layer};
+
+\filldraw[draw=gray!30, fill=blue!3, rounded corners=6pt]
+  (-5.8,-1.3) rectangle (5.8,-2.7)
+  node[pos=0, above right, font=\footnotesize\bfseries\color{gray!55},
+       xshift=4pt, yshift=-14pt] {API Gateway Layer};
+
+\filldraw[draw=gray!30, fill=blue!3, rounded corners=6pt]
+  (-5.8,-3.3) rectangle (5.8,-4.7)
+  node[pos=0, above right, font=\footnotesize\bfseries\color{gray!55},
+       xshift=4pt, yshift=-14pt] {Business Logic Layer};
+
+\filldraw[draw=gray!30, fill=blue!3, rounded corners=6pt]
+  (-5.8,-5.3) rectangle (5.8,-7.2)
+  node[pos=0, above right, font=\footnotesize\bfseries\color{gray!55},
+       xshift=4pt, yshift=-14pt] {Data \& External Services Layer};
+
+%% ═══════════════════════════════════════════════════════════
+%% NODES
+%% ═══════════════════════════════════════════════════════════
+
+%% Presentation
+\node[corebox, fill=blue!5] at (0, 0) (browser)
+  {\textbf{Browser}\\[2pt]\small Angular 20 SPA \textcolor{gray}{\textit{(port 4200)}}};
+
+%% API Gateway
+\node[corebox, fill=blue!5] at (0,-2.0) (nginx)
+  {\textbf{Nginx}\\[2pt]\small Reverse Proxy};
+
+%% Business Logic
+\node[corebox, fill=blue!5] at (0,-4.0) (spring)
+  {\textbf{Spring Boot 4}\\[2pt]\small Java 21 \textcolor{gray}{\textit{(port 8081)}}};
+
+%% Data Layer
+\node[dbbox] at (-4.2,-6.2) (mongo)
+  {\textbf{MongoDB 8}\\[2pt]\small Candidates \& Logs};
+
+\node[dbbox] at (-1.2,-6.2) (pg)
+  {\textbf{PostgreSQL 16}\\[2pt]\small Keycloak Metadata};
+
+%% External Services
+\node[extbox] at (1.8,-6.2) (keycloak)
+  {\textbf{Keycloak 26.6}\\[2pt]\small IAM / JWT};
+
+\node[extbox] at (4.6,-6.2) (alfr)
+  {\textbf{Alfresco CE}\\[2pt]\small Document Store};
+
+\node[extbox] at (4.6,-4.0) (ollama)
+  {\textbf{Ollama}\\[2pt]\small AI Inference};
+
+%% ═══════════════════════════════════════════════════════════
+%% ARROWS
+%% ═══════════════════════════════════════════════════════════
+
+\draw[arr] (browser) -- (nginx)
+  node[lbl, midway, right=4pt]{HTTP / JWT};
+
+\draw[arr] (nginx) -- (spring)
+  node[lbl, midway, right=4pt]{/api};
+
+\draw[arr] (spring) -- (mongo)
+  node[lbl, midway, above=2pt]{\scriptsize read/write};
+
+\draw[arr] (spring) -- (pg)
+  node[lbl, midway, above=2pt]{\scriptsize metadata};
+
+\draw[arr] (spring) -- (keycloak)
+  node[lbl, midway, above=2pt]{\scriptsize JWKS};
+
+\draw[arr] (spring) -- (alfr)
+  node[lbl, midway, above=2pt]{\scriptsize CMIS};
+
+\draw[arr] (spring) -- (ollama)
+  node[lbl, midway, above=2pt]{\scriptsize REST};
+
+\draw[arrdash] (nginx.east) to[bend left=18] (keycloak.north)
+  node[lbl, midway, right=2pt]{\scriptsize token verify};
+
+\end{tikzpicture}
+\caption{Figure 2.3 : System Architecture Diagram}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Conclusion}
+
+Sprint 0 established the full preparation foundation for the project. Requirements were
+captured, actors identified, and functional and non-functional needs formalized. The
+global use case model provides a complete picture of the system's expected behavior.
+The SCRUM team was defined, the product backlog populated with 20 user stories, and the
+release plan organized into two releases across four two-week sprints. The development
+environment and technology stack were selected and justified. The system architecture
+adopts a proven layered N-tier model supported by enterprise-grade external services.
+
+The following chapters present the execution of each release.

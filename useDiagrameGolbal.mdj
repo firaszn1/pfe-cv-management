@@ -1,0 +1,149 @@
+{
+  "_type": "Project",
+  "name": "HR Platform",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "name": "Model",
+      "ownedElements": [
+        {
+          "_type": "UMLUseCaseDiagram",
+          "name": "Global Use Case Diagram",
+          "ownedElements": [
+
+            {"_type": "UMLActor", "name": "Candidate (Public)", "_id": "actor-candidate"},
+            {"_type": "UMLActor", "name": "HR User",            "_id": "actor-hr"},
+            {"_type": "UMLActor", "name": "Administrator",      "_id": "actor-admin"},
+
+            {"_type": "UMLUseCase", "name": "Register",           "_id": "uc-register"},
+
+            {"_type": "UMLUseCase", "name": "Login",              "_id": "uc-login"},
+            {"_type": "UMLUseCase", "name": "Upload CV",          "_id": "uc-upload"},
+            {"_type": "UMLUseCase", "name": "Browse Candidates",  "_id": "uc-browse"},
+            {"_type": "UMLUseCase", "name": "Search Candidates",  "_id": "uc-search"},
+            {"_type": "UMLUseCase", "name": "JD Match",           "_id": "uc-jdmatch"},
+            {"_type": "UMLUseCase", "name": "View/Edit Profile",  "_id": "uc-profile"},
+            {"_type": "UMLUseCase", "name": "View/Download CV",   "_id": "uc-viewcv"},
+            {"_type": "UMLUseCase", "name": "Shortlist",          "_id": "uc-shortlist"},
+            {"_type": "UMLUseCase", "name": "Update Status",      "_id": "uc-status"},
+            {"_type": "UMLUseCase", "name": "Compare Candidates", "_id": "uc-compare"},
+            {"_type": "UMLUseCase", "name": "Interview Kit",      "_id": "uc-interview"},
+            {"_type": "UMLUseCase", "name": "HR Chat",            "_id": "uc-chat"},
+            {"_type": "UMLUseCase", "name": "Export",             "_id": "uc-export"},
+            {"_type": "UMLUseCase", "name": "Dashboard",          "_id": "uc-dashboard"},
+
+            {"_type": "UMLUseCase", "name": "Approve/Reject Registration", "_id": "uc-approve"},
+            {"_type": "UMLUseCase", "name": "Manage Users",                "_id": "uc-manageusers"},
+            {"_type": "UMLUseCase", "name": "View Audit Log",              "_id": "uc-auditlog"},
+            {"_type": "UMLUseCase", "name": "Diagnostics",                 "_id": "uc-diagnostics"},
+
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-candidate"},
+              "end2": {"reference": "uc-register"}
+            },
+
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-login"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-upload"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-browse"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-search"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-jdmatch"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-profile"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-viewcv"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-shortlist"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-status"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-compare"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-interview"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-chat"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-export"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-hr"},
+              "end2": {"reference": "uc-dashboard"}
+            },
+
+            {
+              "_type": "UMLGeneralization", "name": "",
+              "source": {"reference": "actor-admin"},
+              "target": {"reference": "actor-hr"}
+            },
+
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-admin"},
+              "end2": {"reference": "uc-approve"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-admin"},
+              "end2": {"reference": "uc-manageusers"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-admin"},
+              "end2": {"reference": "uc-auditlog"}
+            },
+            {
+              "_type": "UMLAssociation", "name": "",
+              "end1": {"reference": "actor-admin"},
+              "end2": {"reference": "uc-diagnostics"}
+            }
+
+          ]
+        }
+      ]
+    }
+  ]
+}

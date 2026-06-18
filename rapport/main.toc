@@ -1,0 +1,69 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{List of Abbreviations}{2}{chapter*.7}%
+\contentsline {chapter}{General Introduction}{3}{chapter*.8}%
+\contentsline {chapter}{\numberline {1}Context of the Project}{4}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Introduction}{4}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Host Organization}{4}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}About ST2i}{4}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Areas of Expertise}{5}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}Project Context}{6}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Analyzing the Existing}{6}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Criticizing the Existing}{7}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Identified Problem}{8}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Proposed Solution}{8}{subsection.1.3.4}%
+\contentsline {section}{\numberline {1.4}Development Methodology}{9}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Agile Approach}{9}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}SCRUM Implementation}{10}{subsection.1.4.2}%
+\contentsline {section}{\numberline {1.5}Conclusion}{11}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Sprint 0: Project Preparation}{12}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{12}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Specification of Requirements}{12}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Identification of System Actors}{12}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Functional Requirements}{12}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Non-Functional Requirements}{13}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Use Case Diagram (Global)}{14}{subsection.2.2.4}%
+\contentsline {section}{\numberline {2.3}SCRUM Project Management}{15}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Team Roles and Responsibilities}{15}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Product Backlog}{16}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Sprint and Release Planning}{19}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Release Overview}{19}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.5}Development Environment}{20}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Hardware Environment}{20}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Software Environment}{20}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Proposed Architecture}{26}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Conclusion}{26}{subsection.2.5.4}%
+\contentsline {chapter}{\numberline {3}Release 1: Authentication and CV Management}{28}{chapter.3}%
+\contentsline {section}{\numberline {3.1}First Sprint: Authentication and Infrastructure}{28}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Sprint Backlog}{28}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Sprint Objective}{29}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Conception}{30}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}Graphical Design of Models}{31}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.1.5}Postman Testing}{34}{subsection.3.1.5}%
+\contentsline {subsection}{\numberline {3.1.6}Realization}{40}{subsection.3.1.6}%
+\contentsline {section}{\numberline {3.2}Second Sprint: CV Upload and Candidate Management}{41}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Sprint Backlog}{41}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Sprint Objective}{43}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Conception}{43}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Graphical Design of Models}{49}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Postman Testing}{54}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.6}Realization}{63}{subsection.3.2.6}%
+\contentsline {chapter}{\numberline {4}Release 2: AI Features and Administration}{65}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Third Sprint: AI Search and Scoring}{65}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Sprint Backlog}{65}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Sprint Objective}{66}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Conception}{67}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Graphical Design of Models}{69}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}Postman Testing}{69}{subsection.4.1.5}%
+\contentsline {subsection}{\numberline {4.1.6}Realization}{77}{subsection.4.1.6}%
+\contentsline {section}{\numberline {4.2}Fourth Sprint: Advanced Features and Administration}{78}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Sprint Backlog}{78}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Sprint Objective}{80}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Conception}{80}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Graphical Design of Models}{82}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Postman Testing}{82}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Realization}{94}{subsection.4.2.6}%
+\contentsline {chapter}{General Conclusion}{97}{chapter*.104}%
+\contentsline {chapter}{Bibliography}{99}{chapter*.104}%
+\contentsline {chapter}{Annexes}{100}{chapter*.105}%
+\contentsline {section}{Annex 1. Docker Compose Stack Overview}{100}{chapter*.106}%
+\contentsline {section}{Annex 2. ST2i Corporate Profile}{100}{chapter*.106}%

@@ -1,0 +1,128 @@
+\relax 
+\providecommand\zref@newlabel[2]{}
+\providecommand\hyper@newdestlabel[2]{}
+\@writefile{toc}{\contentsline {chapter}{\numberline {3}Release 1: Authentication and CV Management}{28}{chapter.3}\protected@file@percent }
+\@writefile{lof}{\addvspace {10\p@ }}
+\@writefile{lot}{\addvspace {10\p@ }}
+\@writefile{toc}{\contentsline {section}{\numberline {3.1}First Sprint: Authentication and Infrastructure}{28}{section.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.1}Sprint Backlog}{28}{subsection.3.1.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.1}{\ignorespaces Table 3.1 : Sprint 1 Backlog}}{29}{table.caption.31}\protected@file@percent }
+\newlabel{tab:sprint1_backlog}{{3.1}{29}{Table 3.1 : Sprint 1 Backlog}{table.caption.31}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.2}Sprint Objective}{29}{subsection.3.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.3}Conception}{30}{subsection.3.1.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.1}{\ignorespaces Figure 3.1 : Sprint 1 use case diagram}}{30}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:uc_sprint1}{{3.1}{30}{Figure 3.1 : Sprint 1 use case diagram}{figure.caption.32}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.2}{\ignorespaces Figure 3.2 : OAuth2 PKCE authentication sequence diagram}}{30}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:seq_auth}{{3.2}{30}{Figure 3.2 : OAuth2 PKCE authentication sequence diagram}{figure.caption.34}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\ignorespaces Table 3.2 : Detailed Use Case --- UC-Register: HR Staff Account Request (US-01)}}{31}{table.caption.33}\protected@file@percent }
+\newlabel{tab:uc_register}{{3.2}{31}{Table 3.2 : Detailed Use Case --- UC-Register: HR Staff Account Request (US-01)}{table.caption.33}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.3}{\ignorespaces Figure 3.3 : Class diagram --- authentication layer}}{31}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:class_sprint1}{{3.3}{31}{Figure 3.3 : Class diagram --- authentication layer}{figure.caption.35}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.4}Graphical Design of Models}{31}{subsection.3.1.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.4}{\ignorespaces Keycloak login page}}{32}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:keycloklogin}{{3.4}{32}{Keycloak login page}{figure.caption.36}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.5}{\ignorespaces Admin user management interface}}{33}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:adminroles}{{3.5}{33}{Admin user management interface}{figure.caption.37}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.5}Postman Testing}{34}{subsection.3.1.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.6}{\ignorespaces Test 1 — POST /api/auth/register-request with valid data → 200 OK}}{34}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:postman_s1_t1}{{3.6}{34}{Test 1 — POST /api/auth/register-request with valid data → 200 OK}{figure.caption.38}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.7}{\ignorespaces Test 2 --- POST /api/auth/register-request with duplicate email → 400 Bad Request}}{35}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:postman_s1_t2}{{3.7}{35}{Test 2 --- POST /api/auth/register-request with duplicate email → 400 Bad Request}{figure.caption.39}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.8}{\ignorespaces Test 3 --- GET /api/hr/candidates without JWT → 401 Unauthorized}}{36}{figure.caption.40}\protected@file@percent }
+\newlabel{fig:postman_s1_t3}{{3.8}{36}{Test 3 --- GET /api/hr/candidates without JWT → 401 Unauthorized}{figure.caption.40}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.9}{\ignorespaces Test 4 --- GET /api/hr/candidates with valid HR JWT → 200 OK}}{37}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:postman_s1_t4}{{3.9}{37}{Test 4 --- GET /api/hr/candidates with valid HR JWT → 200 OK}{figure.caption.41}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.10}{\ignorespaces Test 5 --- GET /api/admin/users with HR JWT → 403 Forbidden}}{38}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:postman_s1_t5}{{3.10}{38}{Test 5 --- GET /api/admin/users with HR JWT → 403 Forbidden}{figure.caption.42}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.11}{\ignorespaces Test 6 --- PUT /api/admin/users/\{id\}/approve with admin JWT → 200 OK}}{39}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:postman_s1_t6}{{3.11}{39}{Test 6 --- PUT /api/admin/users/\{id\}/approve with admin JWT → 200 OK}{figure.caption.43}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.12}{\ignorespaces Test 7 --- DELETE /api/admin/users/\{id\} with admin JWT → 204 No Content}}{40}{figure.caption.44}\protected@file@percent }
+\newlabel{fig:postman_s1_t7}{{3.12}{40}{Test 7 --- DELETE /api/admin/users/\{id\} with admin JWT → 204 No Content}{figure.caption.44}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1.6}Realization}{40}{subsection.3.1.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.2}Second Sprint: CV Upload and Candidate Management}{41}{section.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.1}Sprint Backlog}{41}{subsection.3.2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.3}{\ignorespaces Table 3.4 : Sprint 2 Backlog}}{42}{table.caption.45}\protected@file@percent }
+\newlabel{tab:sprint2_backlog}{{3.3}{42}{Table 3.4 : Sprint 2 Backlog}{table.caption.45}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.2}Sprint Objective}{43}{subsection.3.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.3}Conception}{43}{subsection.3.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.13}{\ignorespaces Figure 3.6 : Sprint 2 use case diagram}}{43}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:uc_sprint2}{{3.13}{43}{Figure 3.6 : Sprint 2 use case diagram}{figure.caption.46}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.4}{\ignorespaces Table 3.5 : Detailed use case --- UC-Upload (US-05 / US-06)}}{44}{table.caption.47}\protected@file@percent }
+\newlabel{tab:uc_upload}{{3.4}{44}{Table 3.5 : Detailed use case --- UC-Upload (US-05 / US-06)}{table.caption.47}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.14}{\ignorespaces Figure 3.7 : CV upload and processing pipeline}}{44}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:cv_pipeline}{{3.14}{44}{Figure 3.7 : CV upload and processing pipeline}{figure.caption.48}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.5}{\ignorespaces Table 3.7 : CandidateParserService --- field extraction strategies}}{46}{table.caption.49}\protected@file@percent }
+\newlabel{tab:parser_strategies}{{3.5}{46}{Table 3.7 : CandidateParserService --- field extraction strategies}{table.caption.49}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.15}{\ignorespaces Figure 3.8 : Class diagram --- Candidate entity}}{47}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:class_sprint2}{{3.15}{47}{Figure 3.8 : Class diagram --- Candidate entity}{figure.caption.50}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3.6}{\ignorespaces Table 3.6 : Candidate document --- principal fields}}{48}{table.caption.51}\protected@file@percent }
+\newlabel{tab:candidate_fields}{{3.6}{48}{Table 3.6 : Candidate document --- principal fields}{table.caption.51}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.4}Graphical Design of Models}{49}{subsection.3.2.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.16}{\ignorespaces CV upload page}}{49}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:screenshot_upload}{{3.16}{49}{CV upload page}{figure.caption.52}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.17}{\ignorespaces  Parsed candidate profile view 1/2}}{50}{figure.caption.53}\protected@file@percent }
+\newlabel{fig:screenshot_profile}{{3.17}{50}{Parsed candidate profile view 1/2}{figure.caption.53}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.18}{\ignorespaces Parsed candidate profile view 2/2}}{51}{figure.caption.54}\protected@file@percent }
+\newlabel{fig:screenshot_profile2}{{3.18}{51}{Parsed candidate profile view 2/2}{figure.caption.54}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.19}{\ignorespaces Candidate list with column filters 1/2}}{52}{figure.caption.55}\protected@file@percent }
+\newlabel{fig:screenshot_candidates}{{3.19}{52}{Candidate list with column filters 1/2}{figure.caption.55}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.20}{\ignorespaces Candidate list with column filters 2/2}}{53}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:screenshot_candidates2}{{3.20}{53}{Candidate list with column filters 2/2}{figure.caption.56}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.5}Postman Testing}{54}{subsection.3.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3.21}{\ignorespaces Test 1 --- POST /api/hr/candidates/upload with valid PDF ($<$10 MB) → 200 OK}}{54}{figure.caption.57}\protected@file@percent }
+\newlabel{fig:postman_s2_t1}{{3.21}{54}{Test 1 --- POST /api/hr/candidates/upload with valid PDF ($<$10 MB) → 200 OK}{figure.caption.57}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.22}{\ignorespaces Test 2 --- POST /api/hr/candidates/upload with file $>$10 MB → 400 Bad Request}}{55}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:postman_s2_t2}{{3.22}{55}{Test 2 --- POST /api/hr/candidates/upload with file $>$10 MB → 400 Bad Request}{figure.caption.58}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.23}{\ignorespaces Test 3 --- POST /api/hr/candidates/upload with unsupported format (.txt) → 400 Bad Request}}{56}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:postman_s2_t3}{{3.23}{56}{Test 3 --- POST /api/hr/candidates/upload with unsupported format (.txt) → 400 Bad Request}{figure.caption.59}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.24}{\ignorespaces Test 4 --- POST /api/hr/candidates/upload with duplicate email CV → 409 Conflict}}{57}{figure.caption.60}\protected@file@percent }
+\newlabel{fig:postman_s2_t4}{{3.24}{57}{Test 4 --- POST /api/hr/candidates/upload with duplicate email CV → 409 Conflict}{figure.caption.60}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.25}{\ignorespaces Test 5 --- GET /api/hr/candidates with HR JWT → 200 OK (paginated list)}}{58}{figure.caption.61}\protected@file@percent }
+\newlabel{fig:postman_s2_t5}{{3.25}{58}{Test 5 --- GET /api/hr/candidates with HR JWT → 200 OK (paginated list)}{figure.caption.61}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.26}{\ignorespaces Test 6 --- GET /api/hr/candidates/\{id\} → 200 OK (candidate profile)}}{59}{figure.caption.62}\protected@file@percent }
+\newlabel{fig:postman_s2_t6}{{3.26}{59}{Test 6 --- GET /api/hr/candidates/\{id\} → 200 OK (candidate profile)}{figure.caption.62}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.27}{\ignorespaces Test 7 --- PUT /api/hr/candidates/\{id\}/status → 200 OK}}{60}{figure.caption.63}\protected@file@percent }
+\newlabel{fig:postman_s2_t7}{{3.27}{60}{Test 7 --- PUT /api/hr/candidates/\{id\}/status → 200 OK}{figure.caption.63}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.28}{\ignorespaces Test 8 --- PUT /api/hr/candidates/\{id\}/shortlist → 200 OK}}{61}{figure.caption.64}\protected@file@percent }
+\newlabel{fig:postman_s2_t8}{{3.28}{61}{Test 8 --- PUT /api/hr/candidates/\{id\}/shortlist → 200 OK}{figure.caption.64}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.29}{\ignorespaces Test 9 --- GET /api/hr/candidates/\{id\}/cv/view → 200 OK (PDF stream)}}{62}{figure.caption.65}\protected@file@percent }
+\newlabel{fig:postman_s2_t9r}{{3.29}{62}{Test 9 --- GET /api/hr/candidates/\{id\}/cv/view → 200 OK (PDF stream)}{figure.caption.65}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.30}{\ignorespaces Test 10 --- GET /api/hr/dashboard/stats → 200 OK (recruitment statistics)}}{63}{figure.caption.66}\protected@file@percent }
+\newlabel{fig:postman_s2_t10}{{3.30}{63}{Test 10 --- GET /api/hr/dashboard/stats → 200 OK (recruitment statistics)}{figure.caption.66}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2.6}Realization}{63}{subsection.3.2.6}\protected@file@percent }
+\@setckpt{chapters/chap03}{
+\setcounter{page}{65}
+\setcounter{equation}{0}
+\setcounter{enumi}{5}
+\setcounter{enumii}{0}
+\setcounter{enumiii}{0}
+\setcounter{enumiv}{0}
+\setcounter{footnote}{0}
+\setcounter{mpfootnote}{0}
+\setcounter{part}{0}
+\setcounter{chapter}{3}
+\setcounter{section}{2}
+\setcounter{subsection}{6}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{figure}{30}
+\setcounter{table}{6}
+\setcounter{float@type}{4}
+\setcounter{LT@tables}{1}
+\setcounter{LT@chunks}{5}
+\setcounter{caption@flags}{2}
+\setcounter{continuedfloat}{0}
+\setcounter{subfigure}{0}
+\setcounter{subtable}{0}
+\setcounter{parentequation}{0}
+\setcounter{section@level}{0}
+\setcounter{Item}{11}
+\setcounter{Hfootnote}{0}
+\setcounter{bookmark@seq@number}{48}
+\setcounter{mdf@globalstyle@cnt}{0}
+\setcounter{mdfcountframes}{0}
+\setcounter{mdf@env@i}{0}
+\setcounter{mdf@env@ii}{0}
+\setcounter{mdf@zref@counter}{0}
+}

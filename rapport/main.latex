@@ -1,0 +1,417 @@
+\documentclass[12pt,a4paper]{report}
+
+% ─── Encoding & language ──────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+% ─── Font: Times New Roman (Con.11) ──────────────────────────────────────────
+\usepackage{mathptmx}
+
+% ─── Page geometry: 2.5 cm all sides (Con.13) ────────────────────────────────
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+
+% ─── Spacing (Con.11): 1.5 line spacing, 6 pt before/after ──────────────────
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+% ─── Graphics ─────────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+
+% ─── Tables ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{tabularx}
+
+% ─── Lists ────────────────────────────────────────────────────────────────────
+\usepackage{enumitem}
+
+
+% ─── Captions ─────────────────────────────────────────────────────────────────
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ─── Math ─────────────────────────────────────────────────────────────────────
+\usepackage{amsmath}
+
+% ─── Header / footer (Con.12) ────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\small PFE-ST2I-2025}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+
+% ─── Chapter & section style — ALL BLACK (Con.7) ─────────────────────────────
+\usepackage{titlesec}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {\chaptertitlename\ \thechapter}{16pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{30pt}
+
+\titleformat{\section}      {\normalfont\Large\bfseries} {\thesection}      {1em}{}
+\titleformat{\subsection}   {\normalfont\large\bfseries} {\thesubsection}   {1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% ─── Hyperref: hide all link colors (Con.7) ───────────────────────────────────
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle  = {CV Filter Management Platform -- PFE Report},
+  pdfauthor = {}
+}
+
+% ─── TikZ (for architecture / pipeline diagrams — colors OK in figures) ───────
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% ─── Framed environment for highlighted blocks ────────────────────────────────
+\usepackage{mdframed}
+\newmdenv[
+  linecolor       = black,
+  backgroundcolor = gray!8,
+  linewidth       = 0.8pt,
+  roundcorner     = 3pt,
+  innertopmargin  = 6pt,
+  innerbottommargin = 6pt
+]{infobox}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+% =============================================================================
+%  COVER PAGE (Con.18)
+% =============================================================================
+\begin{titlepage}
+\centering
+\vspace*{0.3cm}
+
+{\bfseries Ministry of Higher Education and Scientific Research}\\[3pt]
+{\bfseries General Directorate of Technological Studies}\\[3pt]
+{\bfseries Institut Supérieur des Etudes Technologiques de Nabeul}\\[3pt]
+{\bfseries Department of Information Technologies}\\[10pt]
+% TODO: \includegraphics[height=2.5cm]{figures/logo_iset.png}
+
+\vspace{0.6cm}
+\rule{\linewidth}{1.5pt}\\[4pt]
+\rule{\linewidth}{0.5pt}
+
+\vspace{0.5cm}
+{\Large\bfseries END-OF-STUDY INTERNSHIP REPORT}\\[6pt]
+{\large Presented in partial fulfillment of the requirements for the degree of}\\[6pt]
+{\Large\bfseries Bachelor in Software Engineering}
+
+\vspace{0.8cm}
+\rule{\linewidth}{0.5pt}\\[4pt]
+{\Huge\bfseries CV Filter Management Platform}\\[8pt]
+{\Large An AI-Powered Applicant Tracking System}\\[4pt]
+\rule{\linewidth}{0.5pt}\\[4pt]
+\rule{\linewidth}{1.5pt}
+
+\vspace{0.8cm}
+\begin{tabular}{@{}rl@{}}
+  \textbf{Prepared by:}         & \textit{[Student Full Name]}       \\[5pt]
+  \textbf{Host Organization:}   & ST2i --- Société Tunisienne d'Informatique pour l'Ingénierie \\[5pt]
+  \textbf{Academic Supervisor:} & \textit{[Academic Supervisor Name]}\\[5pt]
+  \textbf{Company Supervisor:}  & \textit{[Company Supervisor Name]} \\[5pt]
+\end{tabular}
+
+% TODO: \includegraphics[height=2cm]{figures/st2i_logo.png}
+
+\vfill
+\rule{\linewidth}{0.5pt}\\[4pt]
+\begin{tabular}{@{}ll@{}}
+  \textbf{Session:} & June 2025 \\
+  \textbf{Code:}    & PFE-ST2I-2025 \\
+\end{tabular}
+\hfill
+{\bfseries Academic Year 2024--2025}
+\end{titlepage}
+
+% =============================================================================
+%  FRONT MATTER  (Roman page numbers — Con.14)
+% =============================================================================
+\pagenumbering{roman}
+\fancyhead[L]{}
+\fancyfoot[R]{}
+
+%----- Dedication -------------------------------------------------------------
+\chapter*{Dedication}
+\thispagestyle{fancy}
+\begin{flushright}
+\itshape
+% TODO: replace with personal dedication.\\[6pt]
+To my parents, for their unconditional love and endless sacrifices.\\[6pt]
+To all those who believed in me and supported me throughout this journey.
+\end{flushright}
+\clearpage
+
+%----- Acknowledgements -------------------------------------------------------
+\chapter*{Acknowledgements}
+\thispagestyle{fancy}
+
+% TODO: personalize.
+Sincere gratitude is extended to the team at \textbf{ST2i} for their warm welcome and
+for providing the technical resources and guidance that made this project possible.
+
+Special thanks go to \textit{[Company Supervisor Name]} for continuous availability,
+constructive feedback, and invaluable mentorship throughout the internship.
+
+Appreciation is also expressed to \textit{[Academic Supervisor Name]} from the
+Department of Information Technologies at ISET Nabeul for academic guidance and support.
+
+Finally, heartfelt thanks to family and friends for their patience and encouragement.
+\clearpage
+
+%----- Abstract (English) -----------------------------------------------------
+\chapter*{Abstract}
+\thispagestyle{fancy}
+
+This report presents the design and implementation of a \textbf{CV Filter Management
+Platform}, an AI-powered Applicant Tracking System (ATS) developed during an end-of-study
+internship at ST2i (Société Tunisienne d'Informatique pour l'Ingénierie), Tunis.
+
+CVs uploaded in PDF or DOCX format are automatically parsed into structured candidate
+profiles using Apache PDFBox, Apache POI, and custom NLP heuristics. A weighted
+multi-criteria scoring engine then ranks candidates against job requirements (skills 40\%,
+seniority 20\%, title 20\%, experience 15\%, semantic similarity 5\%). Advanced AI features
+include semantic search via Ollama vector embeddings, job description matching, candidate
+comparison, interview kit generation, and a conversational HR assistant.
+
+The system is secured by Keycloak OAuth2/OIDC, archives documents in Alfresco Content
+Repository, and records all actions in an immutable audit trail. The stack combines
+Spring Boot 4 (Java 21), Angular 20, MongoDB 8, and Docker Compose, orchestrated
+through Nginx. The project was managed with SCRUM across four two-week sprints.
+
+\vspace{8pt}
+\noindent\textbf{Keywords:} ATS, CV Parsing, NLP, Semantic Search, Vector Embeddings,
+Spring Boot, Angular, Keycloak, MongoDB, Alfresco, Docker, SCRUM.
+\clearpage
+
+
+%----- Table of contents (Con.4) ----------------------------------------------
+\tableofcontents
+\clearpage
+
+%----- List of Figures (Con.4) ------------------------------------------------
+\listoffigures
+\clearpage
+
+%----- List of Tables (Con.4) -------------------------------------------------
+\listoftables
+\clearpage
+
+%----- List of Abbreviations (Con.3) ------------------------------------------
+\chapter*{List of Abbreviations, Acronyms and Symbols}
+\thispagestyle{fancy}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+
+\begin{tabular}{>{\bfseries}p{3.2cm} p{10.5cm}}
+  API    & Application Programming Interface \\[3pt]
+  ATS    & Applicant Tracking System \\[3pt]
+  CMIS   & Content Management Interoperability Services \\[3pt]
+  CORS   & Cross-Origin Resource Sharing \\[3pt]
+  CRUD   & Create, Read, Update, Delete \\[3pt]
+  CV     & Curriculum Vitae \\[3pt]
+  DOCX   & Office Open XML Document Format \\[3pt]
+  DTO    & Data Transfer Object \\[3pt]
+  HR     & Human Resources \\[3pt]
+  HTTP   & Hypertext Transfer Protocol \\[3pt]
+  IAM    & Identity and Access Management \\[3pt]
+  IDE    & Integrated Development Environment \\[3pt]
+  ISET   & Institut Supérieur des Etudes Technologiques \\[3pt]
+  JD     & Job Description \\[3pt]
+  JSON   & JavaScript Object Notation \\[3pt]
+  JWT    & JSON Web Token \\[3pt]
+  LLM    & Large Language Model \\[3pt]
+  MVC    & Model-View-Controller \\[3pt]
+  NLP    & Natural Language Processing \\[3pt]
+  OIDC   & OpenID Connect \\[3pt]
+  PDF    & Portable Document Format \\[3pt]
+  PFE    & Projet de Fin d'Etudes (End-of-Study Project) \\[3pt]
+  RBAC   & Role-Based Access Control \\[3pt]
+  REST   & Representational State Transfer \\[3pt]
+  SCRUM  & Software Control and Risk Updating Methodology \\[3pt]
+  SPA    & Single-Page Application \\[3pt]
+  SSII   & Société de Services en Ingénierie Informatique \\[3pt]
+  ST2i   & Société Tunisienne d'Informatique pour l'Ingénierie \\[3pt]
+  UML    & Unified Modeling Language \\[3pt]
+  URL    & Uniform Resource Locator \\[3pt]
+  US     & User Story \\[3pt]
+\end{tabular}
+
+% =============================================================================
+%  MAIN BODY  (Arabic page numbers start here — Con.14)
+% =============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\fancyhead[L]{\small\leftmark}
+\fancyfoot[R]{\small PFE-ST2I-2025}
+
+%----- General Introduction ---------------------------------------------------
+\chapter*{General Introduction}
+\addcontentsline{toc}{chapter}{General Introduction}
+\markboth{General Introduction}{General Introduction}
+
+The exponential growth of digital job applications has transformed recruitment into a
+data-intensive discipline requiring fast, objective, and scalable candidate evaluation.
+Modern HR teams must process hundreds of applications per position — often without
+adequate tooling. Artificial intelligence and modern web platforms now offer the means to
+automate this burden while improving the consistency and quality of candidate selection.
+
+This report documents the design and implementation of a \textbf{CV Filter Management
+Platform}, an AI-powered Applicant Tracking System (ATS) built during a four-month
+end-of-study internship at \textbf{ST2i} (Société Tunisienne d'Informatique pour
+l'Ingénierie), Tunis. The platform replaces a manual, email-based CV workflow with an
+intelligent, auditable, and fully containerized web application.
+
+The project was conducted using the \textbf{SCRUM} agile methodology, structured around
+a preparation sprint (Sprint 0) and two releases totalling four two-week development
+sprints. This report is organized as follows:
+
+\begin{itemize}[leftmargin=2.5cm]
+  \item \textbf{Chapter 1 — Context of the Project:} Presents the host organization,
+        analyzes the existing recruitment workflow, identifies its limitations, proposes
+        a solution, and justifies the SCRUM methodology.
+  \item \textbf{Chapter 2 — Sprint 0: Project Preparation:} Captures requirements,
+        establishes the global use case model, defines the SCRUM team and product
+        backlog, plans releases and sprints, and presents the system architecture and
+        development environment.
+  \item \textbf{Chapter 3 — Release 1: Authentication \& CV Management:} Details Sprint 1
+        (Authentication \& Infrastructure) and Sprint 2 (CV Upload \& Candidate
+        Management), each covering backlog, objective, conception, graphical models,
+        Postman testing, and realization.
+  \item \textbf{Chapter 4 — Release 2: AI Features \& Administration:} Details Sprint 3
+        (AI Search \& Scoring) and Sprint 4 (Advanced Features \& Administration),
+        following the same sprint structure.
+\end{itemize}
+
+A general conclusion synthesizes the project outcomes and outlines future improvements.
+\clearpage
+
+%----- Chapters ---------------------------------------------------------------
+\include{chapters/chap01}
+\include{chapters/chap02}
+\include{chapters/chap03}
+\include{chapters/chap04}
+
+%----- General Conclusion -----------------------------------------------------
+\include{chapters/conclusion}
+
+%----- Bibliography -----------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{Bibliography}
+\begin{thebibliography}{99}
+
+\bibitem{glassdoor2015}
+  Glassdoor for Employers,
+  \textit{How to Attract and Hire Great Employees}.
+  Glassdoor Economic Research, 2015.
+
+\bibitem{scrum_guide}
+  K.~Schwaber and J.~Sutherland,
+  \textit{The Scrum Guide}.
+  Scrum.org, 2020.
+  Available: \url{https://scrumguides.org/} (Consulted: Feb.\ 2025).
+
+\bibitem{spring_boot}
+  VMware Tanzu,
+  \textit{Spring Boot Reference Documentation, v4.0}.
+  Available: \url{https://docs.spring.io/spring-boot/reference/} (Consulted: May 2025).
+
+\bibitem{spring_security}
+  VMware Tanzu,
+  \textit{Spring Security Reference Documentation}.
+  Available: \url{https://docs.spring.io/spring-security/reference/} (Consulted: May 2025).
+
+\bibitem{angular}
+  Google,
+  \textit{Angular Documentation, v20}.
+  Available: \url{https://angular.dev/} (Consulted: May 2025).
+
+\bibitem{keycloak}
+  Red Hat,
+  \textit{Keycloak Server Administration Guide, v26.6}.
+  Available: \url{https://www.keycloak.org/documentation} (Consulted: Apr.\ 2025).
+
+\bibitem{mongodb}
+  MongoDB Inc.,
+  \textit{MongoDB Manual, v8.0}.
+  Available: \url{https://www.mongodb.com/docs/manual/} (Consulted: Apr.\ 2025).
+
+\bibitem{pdfbox}
+  Apache Software Foundation,
+  \textit{Apache PDFBox Documentation, v3.0}.
+  Available: \url{https://pdfbox.apache.org/} (Consulted: Mar.\ 2025).
+
+\bibitem{poi}
+  Apache Software Foundation,
+  \textit{Apache POI Documentation, v5.4}.
+  Available: \url{https://poi.apache.org/} (Consulted: Mar.\ 2025).
+
+\bibitem{alfresco}
+  Alfresco Software,
+  \textit{Alfresco Community Edition Documentation}.
+  Available: \url{https://docs.alfresco.com/} (Consulted: Apr.\ 2025).
+
+\bibitem{ollama}
+  Ollama,
+  \textit{Ollama API Documentation}.
+  Available: \url{https://ollama.com/} (Consulted: May 2025).
+
+\bibitem{docker}
+  Docker Inc.,
+  \textit{Docker Compose Documentation}.
+  Available: \url{https://docs.docker.com/compose/} (Consulted: May 2025).
+
+\bibitem{nginx}
+  Nginx Inc.,
+  \textit{Nginx Documentation}.
+  Available: \url{https://nginx.org/en/docs/} (Consulted: May 2025).
+
+\bibitem{st2i}
+  ST2i,
+  \textit{Corporate Profile --- Société Tunisienne d'Informatique pour l'Ingénierie}.
+  Available: \url{http://www.st2i.com.tn/} (Consulted: May 2025).
+
+\end{thebibliography}
+
+%----- Annexes ----------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{Annexes}
+\chapter*{Annexes}
+\markboth{Annexes}{Annexes}
+
+\section*{Annex 1. Docker Compose Stack Overview}
+\addcontentsline{toc}{section}{Annex 1. Docker Compose Stack Overview}
+
+The platform is fully containerized. The Docker Compose file declares the following
+services: \texttt{backend} (Spring Boot), \texttt{frontend} (Angular/Nginx),
+\texttt{keycloak}, \texttt{mongodb}, \texttt{postgres} (×2: Keycloak + Alfresco),
+\texttt{alfresco}, and \texttt{ollama}.
+
+The single startup command is:
+\begin{lstlisting}[language=bash]
+docker compose up --build
+\end{lstlisting}
+
+\section*{Annex 2. ST2i Corporate Profile}
+\addcontentsline{toc}{section}{Annex 2. ST2i Corporate Profile}
+
+% TODO: insert ST2i company brochure extract or organisation chart here.
+ST2i (Société Tunisienne d'Informatique pour l'Ingénierie) was founded in 1992 and is
+headquartered at 1 Avenue du Dollar, Les Jardins du Lac II, Tunis. It is a subsidiary of
+the STUDI Group, operates in 15+ countries, and employs approximately 118 professionals.
+
+\end{document}
